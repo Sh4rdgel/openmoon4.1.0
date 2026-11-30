@@ -1,0 +1,227 @@
+package net.minecraft.item;
+
+import com.google.common.collect.HashMultiset;
+import com.google.common.collect.Iterables;
+import com.google.common.collect.Multisets;
+import java.util.List;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockDirt;
+import net.minecraft.block.BlockStone;
+import net.minecraft.block.material.MapColor;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.network.Packet;
+import net.minecraft.util.BlockPos;
+import net.minecraft.util.MathHelper;
+import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.storage.MapData;
+
+public class ItemMap extends ItemMapBase {
+    protected ItemMap() {
+        this.setHasSubtypes(true);
+    }
+
+    public static MapData loadMapData(int mapId, World worldIn) {
+        String s = "map_" + mapId;
+        MapData mapdata = (MapData)worldIn.loadItemData(MapData.class, s);
+        if (mapdata == null) {
+            mapdata = new MapData(s);
+            worldIn.setItemData(s, mapdata);
+        }
+
+        return mapdata;
+    }
+
+    public MapData getMapData(ItemStack stack, World worldIn) {
+        String s = "map_" + stack.getMetadata();
+        MapData mapdata = (MapData)worldIn.loadItemData(MapData.class, s);
+        if (mapdata == null && !worldIn.isRemote) {
+            stack.setItemDamage(worldIn.getUniqueDataId("map"));
+            s = "map_" + stack.getMetadata();
+            mapdata = new MapData(s);
+            mapdata.scale = 3;
+            mapdata.calculateMapCenter(worldIn.getWorldInfo().getSpawnX(), worldIn.getWorldInfo().getSpawnZ(), mapdata.scale);
+            mapdata.dimension = (byte)worldIn.provider.getDimensionId();
+            mapdata.markDirty();
+            worldIn.setItemData(s, mapdata);
+        }
+
+        return mapdata;
+    }
+
+    public void updateMapData(World worldIn, Entity viewer, MapData data) {
+        if (worldIn.provider.getDimensionId() == data.dimension && viewer instanceof EntityPlayer) {
+            int i = 1 << data.scale;
+            int j = data.xCenter;
+            int k = data.zCenter;
+            int l = MathHelper.func_154353_e(viewer.posX - j) / i + 64;
+            int i1 = MathHelper.func_154353_e(viewer.posZ - k) / i + 64;
+            int j1 = 128 / i;
+            if (worldIn.provider.canRespawnHere()) {
+                j1 /= 2;
+            }
+
+            MapData.MapInfo mapdata$mapinfo = data.getMapInfo((EntityPlayer)viewer);
+            mapdata$mapinfo.field_82569_d++;
+            boolean flag = false;
+
+            for (int k1 = l - j1 + 1; k1 < l + j1; k1++) {
+                if ((k1 & 15) == (mapdata$mapinfo.field_82569_d & 15) || flag) {
+                    flag = false;
+                    double d0 = 0.0;
+
+                    for (int l1 = i1 - j1 - 1; l1 < i1 + j1; l1++) {
+                        if (k1 >= 0 && l1 >= -1 && k1 < 128 && l1 < 128) {
+                            int i2 = k1 - l;
+                            int j2 = l1 - i1;
+                            boolean flag1 = i2 * i2 + j2 * j2 > (j1 - 2) * (j1 - 2);
+                            int k2 = (j / i + k1 - 64) * i;
+                            int l2 = (k / i + l1 - 64) * i;
+                            HashMultiset multiset = HashMultiset.create();
+                            Chunk chunk = worldIn.getChunkFromBlockCoords(new BlockPos(k2, 0, l2));
+                            if (!chunk.isEmpty()) {
+                                int i3 = k2 & 15;
+                                int j3 = l2 & 15;
+                                int k3 = 0;
+                                double d1 = 0.0;
+                                if (worldIn.provider.canRespawnHere()) {
+                                    int l3 = k2 + l2 * 231871;
+                                    l3 = l3 * l3 * 31287121 + l3 * 11;
+                                    if ((l3 >> 20 & 1) == 0) {
+                                        multiset.add(
+                                            Blocks.dirt.getMapColor(Blocks.dirt.getDefaultState().withProperty(BlockDirt.VARIANT, BlockDirt.DirtType.DIRT)), 10
+                                        );
+                                    } else {
+                                        multiset.add(
+                                            Blocks.stone
+                                                .getMapColor(Blocks.stone.getDefaultState().withProperty(BlockStone.VARIANT, BlockStone.EnumType.STONE)),
+                                            100
+                                        );
+                                    }
+
+                                    d1 = 100.0;
+                                } else {
+                                    BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
+
+                                    for (int i4 = 0; i4 < i; i4++) {
+                                        for (int j4 = 0; j4 < i; j4++) {
+                                            int k4 = chunk.getHeightValue(i4 + i3, j4 + j3) + 1;
+                                            IBlockState iblockstate = Blocks.air.getDefaultState();
+                                            if (k4 > 1) {
+                                                do {
+                                                    iblockstate = chunk.getBlockState(blockpos$mutableblockpos.set(i4 + i3, --k4, j4 + j3));
+                                                } while (iblockstate.getBlock().getMapColor(iblockstate) == MapColor.airColor && k4 > 0);
+
+                                                if (k4 > 0 && iblockstate.getBlock().getMaterial().blocksMovement()) {
+                                                    int l4 = k4 - 1;
+
+                                                    Block block;
+                                                    do {
+                                                        block = chunk.getBlock(i4 + i3, l4--, j4 + j3);
+                                                        k3++;
+                                                    } while (l4 > 0 && block.getMaterial().blocksMovement());
+                                                }
+                                            }
+
+                                            d1 += (double)k4 / (i * i);
+                                            multiset.add(iblockstate.getBlock().getMapColor(iblockstate));
+                                        }
+                                    }
+                                }
+
+                                k3 /= i * i;
+                                double d2 = (d1 - d0) * 4.0 / (i + 4) + ((k1 + l1 & 1) - 0.5) * 0.4;
+                                byte b0 = 1;
+                                if (d2 > 0.6) {
+                                    b0 = 2;
+                                }
+
+                                if (d2 < -0.6) {
+                                    b0 = 0;
+                                }
+
+                                MapColor mapcolor = Iterables.getFirst(Multisets.copyHighestCountFirst(multiset), MapColor.airColor);
+                                if (mapcolor == MapColor.waterColor) {
+                                    d2 = k3 * 0.1 + (k1 + l1 & 1) * 0.2;
+                                    b0 = 1;
+                                    if (d2 < 0.5) {
+                                        b0 = 2;
+                                    }
+
+                                    if (d2 > 0.9) {
+                                        b0 = 0;
+                                    }
+                                }
+
+                                d0 = d1;
+                                if (l1 >= 0 && i2 * i2 + j2 * j2 < j1 * j1 && (!flag1 || (k1 + l1 & 1) != 0)) {
+                                    byte b2 = data.colors[k1 + l1 * 128];
+                                    byte b1 = (byte)(mapcolor.colorIndex * 4 + b0);
+                                    if (b2 != b1) {
+                                        data.colors[k1 + l1 * 128] = b1;
+                                        data.updateMapData(k1, l1);
+                                        flag = true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public void onUpdate(ItemStack stack, World worldIn, Entity entityIn, int itemSlot, boolean isSelected) {
+        if (!worldIn.isRemote) {
+            MapData mapdata = this.getMapData(stack, worldIn);
+            if (entityIn instanceof EntityPlayer entityplayer) {
+                mapdata.updateVisiblePlayers(entityplayer, stack);
+            }
+
+            if (isSelected) {
+                this.updateMapData(worldIn, entityIn, mapdata);
+            }
+        }
+    }
+
+    @Override
+    public Packet createMapDataPacket(ItemStack stack, World worldIn, EntityPlayer player) {
+        return this.getMapData(stack, worldIn).getMapPacket(stack, worldIn, player);
+    }
+
+    @Override
+    public void onCreated(ItemStack stack, World worldIn, EntityPlayer playerIn) {
+        if (stack.isOnItemFrame() && stack.getTagCompound().getBoolean("map_is_scaling")) {
+            MapData mapdata = Items.filled_map.getMapData(stack, worldIn);
+            stack.setItemDamage(worldIn.getUniqueDataId("map"));
+            MapData mapdata1 = new MapData("map_" + stack.getMetadata());
+            mapdata1.scale = (byte)(mapdata.scale + 1);
+            if (mapdata1.scale > 4) {
+                mapdata1.scale = 4;
+            }
+
+            mapdata1.calculateMapCenter(mapdata.xCenter, mapdata.zCenter, mapdata1.scale);
+            mapdata1.dimension = mapdata.dimension;
+            mapdata1.markDirty();
+            worldIn.setItemData("map_" + stack.getMetadata(), mapdata1);
+        }
+    }
+
+    @Override
+    public void addInformation(ItemStack stack, EntityPlayer playerIn, List<String> tooltip, boolean advanced) {
+        MapData mapdata = this.getMapData(stack, playerIn.worldObj);
+        if (advanced) {
+            if (mapdata == null) {
+                tooltip.add("Unknown map");
+            } else {
+                tooltip.add("Scaling at 1:" + (1 << mapdata.scale));
+                tooltip.add("(Level " + mapdata.scale + "/4)");
+            }
+        }
+    }
+}

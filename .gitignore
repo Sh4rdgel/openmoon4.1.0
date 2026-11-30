@@ -1,0 +1,14 @@
+.gradle/
+**/build/
+vendor/native/target/
+.idea/
+*.iml
+*.class
+__pycache__/
+*.pyc
+
+*.so
+*.dll
+*.dylib
+*.i64
+*.idb

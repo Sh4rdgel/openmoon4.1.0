@@ -1,0 +1,93 @@
+package net.optifine;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Properties;
+import net.minecraft.block.state.BlockStateBase;
+import net.minecraft.block.state.IBlockState;
+import net.minecraft.src.Config;
+import net.minecraft.util.EnumWorldBlockLayer;
+import net.optifine.config.ConnectedParser;
+import net.optifine.config.MatchBlock;
+import net.optifine.shaders.BlockAliases;
+import net.optifine.util.PropertiesOrdered;
+import net.optifine.util.ResUtils;
+
+public class CustomBlockLayers {
+    private static EnumWorldBlockLayer[] renderLayers = null;
+    public static boolean active = false;
+
+    public static EnumWorldBlockLayer getRenderLayer(IBlockState var0) {
+        if (renderLayers == null) {
+            return null;
+        } else if (var0.getBlock().isFullBlock()) {
+            return null;
+        } else if (!(var0 instanceof BlockStateBase var1)) {
+            return null;
+        } else {
+            int var2 = var1.getBlockId();
+            return var2 > 0 && var2 < renderLayers.length ? renderLayers[var2] : null;
+        }
+    }
+
+    public static void update() {
+        renderLayers = null;
+        active = false;
+        ArrayList var0 = new ArrayList();
+        String var1 = "optifine/block.properties";
+        Properties var2 = ResUtils.readProperties(var1, "CustomBlockLayers");
+        if (var2 != null) {
+            readLayers(var1, var2, var0);
+        }
+
+        if (Config.isShowGlErrors()) {
+            PropertiesOrdered var3 = BlockAliases.getBlockLayerPropertes();
+            if (var3 != null) {
+                String var4 = "shaders/block.properties";
+                readLayers(var4, var3, var0);
+            }
+        }
+
+        if (!var0.isEmpty()) {
+            renderLayers = (EnumWorldBlockLayer[])var0.toArray(new EnumWorldBlockLayer[0]);
+            active = true;
+        }
+    }
+
+    private static void readLayers(String var0, Properties var1, List<EnumWorldBlockLayer> var2) {
+        Config.warn("CustomBlockLayers: " + var0);
+        readLayer("solid", EnumWorldBlockLayer.SOLID, var1, var2);
+        readLayer("cutout", EnumWorldBlockLayer.CUTOUT, var1, var2);
+        readLayer("cutout_mipped", EnumWorldBlockLayer.CUTOUT_MIPPED, var1, var2);
+        readLayer("translucent", EnumWorldBlockLayer.TRANSLUCENT, var1, var2);
+    }
+
+    private static void readLayer(String var0, EnumWorldBlockLayer var1, Properties var2, List<EnumWorldBlockLayer> var3) {
+        String var4 = "layer." + var0;
+        String var5 = var2.getProperty(var4);
+        if (var5 != null) {
+            ConnectedParser var6 = new ConnectedParser("CustomBlockLayers");
+            MatchBlock[] var7 = var6.parseMatchBlocks(var5);
+            if (var7 != null) {
+                for (MatchBlock var11 : var7) {
+                    int var12 = var11.getBlockId();
+                    if (var12 > 0) {
+                        while (var3.size() < var12 + 1) {
+                            var3.add(null);
+                        }
+
+                        if (var3.get(var12) != null) {
+                            Config.error("CustomBlockLayers: Block layer is already set, block: " + var12 + ", layer: " + var0);
+                        }
+
+                        var3.set(var12, var1);
+                    }
+                }
+            }
+        }
+    }
+
+    public static boolean isActive() {
+        return active;
+    }
+}

@@ -1,0 +1,85 @@
+package net.minecraft.entity.item;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.init.Blocks;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.BlockPos;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.MathHelper;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldProviderEnd;
+
+public class EntityEnderCrystal extends Entity {
+    public int innerRotation;
+    public int health;
+
+    public EntityEnderCrystal(World worldIn) {
+        super(worldIn);
+        this.preventEntitySpawning = true;
+        this.setSize(2.0F, 2.0F);
+        this.health = 5;
+        this.innerRotation = this.rand.nextInt(100000);
+    }
+
+    public EntityEnderCrystal(World worldIn, double x, double y, double z) {
+        this(worldIn);
+        this.setPosition(x, y, z);
+    }
+
+    @Override
+    public boolean shouldSetPosAfterLoading() {
+        return false;
+    }
+
+    @Override
+    public void entityInit() {
+        this.dataWatcher.addObject(8, this.health);
+    }
+
+    @Override
+    public void updateRiderPosition() {
+        this.prevPosX = this.posX;
+        this.prevPosY = this.posY;
+        this.prevPosZ = this.posZ;
+        this.innerRotation++;
+        this.dataWatcher.updateObject(8, this.health);
+        int i = MathHelper.func_154353_e(this.posX);
+        int j = MathHelper.func_154353_e(this.posY);
+        int k = MathHelper.func_154353_e(this.posZ);
+        if (this.worldObj.provider instanceof WorldProviderEnd && this.worldObj.getBlockState(new BlockPos(i, j, k)).getBlock() != Blocks.fire) {
+            this.worldObj.setBlockState(new BlockPos(i, j, k), Blocks.fire.getDefaultState());
+        }
+    }
+
+    @Override
+    public void writeEntityToNBT(NBTTagCompound tagCompound) {
+    }
+
+    @Override
+    public void readEntityFromNBT(NBTTagCompound tagCompund) {
+    }
+
+    @Override
+    public boolean canAttackWithItem() {
+        return true;
+    }
+
+    @Override
+    public boolean attackEntityFrom(DamageSource source, float amount) {
+        if (this.isEntityInvulnerable(source)) {
+            return false;
+        }
+
+        if (!this.isDead && !this.worldObj.isRemote) {
+            this.health = 0;
+            if (this.health <= 0) {
+                this.onChunkLoad();
+                if (!this.worldObj.isRemote) {
+                    this.worldObj.createExplosion(null, this.posX, this.posY, this.posZ, 6.0F, true);
+                }
+            }
+        }
+
+        return true;
+    }
+}

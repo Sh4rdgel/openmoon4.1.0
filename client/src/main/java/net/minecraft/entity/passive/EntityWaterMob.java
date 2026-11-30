@@ -1,0 +1,62 @@
+package net.minecraft.entity.passive;
+
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.DamageSource;
+import net.minecraft.world.World;
+
+public abstract class EntityWaterMob extends EntityLiving implements IAnimals {
+    public EntityWaterMob(World worldIn) {
+        super(worldIn);
+    }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return true;
+    }
+
+    @Override
+    public boolean isNoDespawnRequired() {
+        return true;
+    }
+
+    @Override
+    public boolean isNotColliding() {
+        return this.worldObj.checkNoEntityCollision(this.getCollisionBoundingBox(), this);
+    }
+
+    @Override
+    public int getTalkInterval() {
+        return 120;
+    }
+
+    @Override
+    public boolean canPickUpLoot() {
+        return true;
+    }
+
+    @Override
+    public int getExperiencePoints(EntityPlayer player) {
+        return 1 + this.worldObj.rand.nextInt(3);
+    }
+
+    @Override
+    public void onEntityUpdate() {
+        int i = this.getMaxInPortalTime();
+        super.onEntityUpdate();
+        if (this.isEntityAlive() && !this.canTriggerWalking()) {
+            this.setAir(--i);
+            if (this.getMaxInPortalTime() == -20) {
+                this.setAir(0);
+                this.attackEntityFrom(DamageSource.drown, 2.0F);
+            }
+        } else {
+            this.setAir(300);
+        }
+    }
+
+    @Override
+    public boolean isInWater() {
+        return false;
+    }
+}

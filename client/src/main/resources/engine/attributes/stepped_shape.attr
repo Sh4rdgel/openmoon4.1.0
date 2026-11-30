@@ -1,0 +1,31 @@
+path("")
+data([
+    position {
+        size = 2,
+        dataType = FLOAT
+    },
+    screenSize {
+        size = 2,
+        dataType = FLOAT
+    },
+    bounds {
+        size = 4,
+        dataType = FLOAT
+    },
+    neighbours {
+        size = 4,
+        dataType = FLOAT
+    },
+    radii {
+        size = 4,
+        dataType = FLOAT
+    },
+    style {
+        size = 4,
+        dataType = FLOAT
+    },
+    color {
+        size = 4,
+        dataType = FLOAT
+    }
+])

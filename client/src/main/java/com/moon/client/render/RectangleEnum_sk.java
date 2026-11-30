@@ -1,0 +1,30 @@
+package com.moon.client.render;
+
+public enum RectangleEnum_sk {
+    RECTANGLE,
+    TRIANGLE,
+    ROUNDED_RECTANGLE,
+    OUTLINE_ROUNDED_RECTANGLE,
+    STEPPED_SHAPE,
+    TEXTURE,
+    TEXTURE_COL,
+    TEXTURE_ROUND,
+    GRADIENT,
+    WORLD,
+    KAWASE_UP,
+    KAWASE_DOWN,
+    KAWASE_FOG,
+    KAWASE_STENCIL,
+    SDF_SHADOW,
+    GLOW_UP,
+    GLOW_DOWN,
+    BLOOM_DOWN,
+    BLOOM_UP,
+    BLOOM_COMPOSITE,
+    ENTITY_OUTLINE,
+    JUMP_FLOOD_OUTLINE,
+    JUMP_FLOOD_OUTLINE_BASE,
+    MSDF,
+    SMOOTHING,
+    GRAYSCALE;
+}

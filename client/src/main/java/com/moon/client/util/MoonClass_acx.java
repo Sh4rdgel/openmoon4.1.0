@@ -1,0 +1,30 @@
+package com.moon.client.util;
+
+import net.minecraft.client.renderer.GlStateManager;
+import org.lwjgl.opengl.GL11;
+
+public class MoonClass_acx {
+    public static void aB(boolean drawColor) {
+        GL11.glClearStencil(0);
+        GL11.glClear(1024);
+        GL11.glEnable(2960);
+        GL11.glStencilFunc(518, 1, 1);
+        GL11.glStencilOp(7680, 7680, 7681);
+        if (!drawColor) {
+            GlStateManager.colorMask(false, false, false, false);
+        }
+    }
+
+    public static void aC(boolean renderInside) {
+        GlStateManager.enableBlend();
+        GL11.glStencilFunc(renderInside ? 515 : 517, 1, 1);
+        GL11.glStencilOp(7680, 7680, 7680);
+        GlStateManager.colorMask(true, true, true, true);
+    }
+
+    public static void Ev() {
+        GlStateManager.enableBlend();
+        GlStateManager.blendFunc(770, 771);
+        GL11.glDisable(2960);
+    }
+}

@@ -1,0 +1,68 @@
+package net.minecraft.client.renderer.tileentity;
+
+import net.minecraft.client.model.ModelChest;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.tileentity.TileEntityEnderChest;
+import net.minecraft.util.ResourceLocation;
+
+public class TileEntityEnderChestRenderer extends TileEntitySpecialRenderer<TileEntityEnderChest> {
+    private static final ResourceLocation ENDER_CHEST_TEXTURE = new ResourceLocation("textures/entity/chest/ender.png");
+    public ModelChest field_147521_c = new ModelChest();
+
+    public void renderTileEntityAt(TileEntityEnderChest te, double x, double y, double z, float partialTicks, int destroyStage) {
+        int i = 0;
+        if (te.hasWorldObj()) {
+            i = te.getBlockMetadata();
+        }
+
+        if (destroyStage >= 0) {
+            this.bindTexture(DESTROY_STAGES[destroyStage]);
+            GlStateManager.cullFace(5890);
+            GlStateManager.pushMatrix();
+            GlStateManager.scale(4.0F, 4.0F, 1.0F);
+            GlStateManager.translate(0.0625F, 0.0625F, 0.0625F);
+            GlStateManager.cullFace(5888);
+        } else {
+            this.bindTexture(ENDER_CHEST_TEXTURE);
+        }
+
+        GlStateManager.pushMatrix();
+        GlStateManager.enableTexture2D();
+        GlStateManager.clearColor(1.0F, 1.0F, 1.0F, 1.0F);
+        GlStateManager.translate((float)x, (float)y + 1.0F, (float)z + 1.0F);
+        GlStateManager.scale(1.0F, -1.0F, -1.0F);
+        GlStateManager.translate(0.5F, 0.5F, 0.5F);
+        short j = 0;
+        if (i == 2) {
+            j = 180;
+        }
+
+        if (i == 3) {
+            j = 0;
+        }
+
+        if (i == 4) {
+            j = 90;
+        }
+
+        if (i == 5) {
+            j = -90;
+        }
+
+        GlStateManager.rotate(j, 0.0F, 1.0F, 0.0F);
+        GlStateManager.translate(-0.5F, -0.5F, -0.5F);
+        float f = te.prevLidAngle + (te.lidAngle - te.prevLidAngle) * partialTicks;
+        f = 1.0F - f;
+        f = 1.0F - f * f * f;
+        this.field_147521_c.chestLid.rotateAngleX = -(f * (float) Math.PI / 2.0F);
+        this.field_147521_c.renderAll();
+        GlStateManager.disableTexture2D();
+        GlStateManager.popMatrix();
+        GlStateManager.clearColor(1.0F, 1.0F, 1.0F, 1.0F);
+        if (destroyStage >= 0) {
+            GlStateManager.cullFace(5890);
+            GlStateManager.popMatrix();
+            GlStateManager.cullFace(5888);
+        }
+    }
+}

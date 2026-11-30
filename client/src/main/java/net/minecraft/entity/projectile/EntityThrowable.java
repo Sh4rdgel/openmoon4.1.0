@@ -1,0 +1,307 @@
+package net.minecraft.entity.projectile;
+
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.block.Block;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IProjectile;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.BlockPos;
+import net.minecraft.util.EnumParticleTypes;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
+import net.minecraft.world.WorldServer;
+
+public abstract class EntityThrowable extends Entity implements IProjectile {
+    private int xTile = -1;
+    private int yTile = -1;
+    private int zTile = -1;
+    private Block inTile;
+    protected boolean inGround;
+    public int throwableShake;
+    private EntityLivingBase thrower;
+    private String throwerName;
+    private int ticksInGround;
+    private int ticksInAir;
+
+    public EntityThrowable(World worldIn) {
+        super(worldIn);
+        this.setSize(0.25F, 0.25F);
+    }
+
+    @Override
+    public void entityInit() {
+    }
+
+    @Override
+    public boolean isInRangeToRenderDist(double distance) {
+        double d0 = this.getCollisionBoundingBox().getAverageEdgeLength() * 4.0;
+        if (Double.isNaN(d0)) {
+            d0 = 4.0;
+        }
+
+        d0 *= 64.0;
+        return distance < d0 * d0;
+    }
+
+    public EntityThrowable(World worldIn, EntityLivingBase throwerIn) {
+        super(worldIn);
+        this.thrower = throwerIn;
+        this.setSize(0.25F, 0.25F);
+        this.setLocationAndAngles(throwerIn.posX, throwerIn.posY + throwerIn.getEyeHeight(), throwerIn.posZ, throwerIn.rotationYaw, throwerIn.rotationPitch);
+        this.posX = this.posX - MathHelper.cos(this.rotationYaw / 180.0F * (float) Math.PI) * 0.16F;
+        this.posY -= 0.1F;
+        this.posZ = this.posZ - MathHelper.sin(this.rotationYaw / 180.0F * (float) Math.PI) * 0.16F;
+        this.setPosition(this.posX, this.posY, this.posZ);
+        float f = 0.4F;
+        this.motionX = -MathHelper.sin(this.rotationYaw / 180.0F * (float) Math.PI) * MathHelper.cos(this.rotationPitch / 180.0F * (float) Math.PI) * f;
+        this.motionZ = MathHelper.cos(this.rotationYaw / 180.0F * (float) Math.PI) * MathHelper.cos(this.rotationPitch / 180.0F * (float) Math.PI) * f;
+        this.motionY = -MathHelper.sin((this.rotationPitch + this.getInaccuracy()) / 180.0F * (float) Math.PI) * f;
+        this.setThrowableHeading(this.motionX, this.motionY, this.motionZ, this.getVelocity(), 1.0F);
+    }
+
+    public EntityThrowable(World worldIn, double x, double y, double z) {
+        super(worldIn);
+        this.ticksInGround = 0;
+        this.setSize(0.25F, 0.25F);
+        this.setPosition(x, y, z);
+    }
+
+    public float getVelocity() {
+        return 1.5F;
+    }
+
+    public float getInaccuracy() {
+        return 0.0F;
+    }
+
+    @Override
+    public void setThrowableHeading(double x, double y, double z, float velocity, float inaccuracy) {
+        float f = MathHelper.sqrt_double(x * x + y * y + z * z);
+        x /= f;
+        y /= f;
+        z /= f;
+        x += this.rand.nextGaussian() * 0.0075F * inaccuracy;
+        y += this.rand.nextGaussian() * 0.0075F * inaccuracy;
+        z += this.rand.nextGaussian() * 0.0075F * inaccuracy;
+        x *= velocity;
+        y *= velocity;
+        z *= velocity;
+        this.motionX = x;
+        this.motionY = y;
+        this.motionZ = z;
+        float f1 = MathHelper.sqrt_double(x * x + z * z);
+        this.prevRotationYaw = this.rotationYaw = (float)(MathHelper.atan2(x, z) * 180.0 / Math.PI);
+        this.prevRotationPitch = this.rotationPitch = (float)(MathHelper.atan2(y, f1) * 180.0 / Math.PI);
+        this.ticksInGround = 0;
+    }
+
+    @Override
+    public void addVelocity(double x, double y, double z) {
+        this.motionX = x;
+        this.motionY = y;
+        this.motionZ = z;
+        if (this.prevRotationPitch == 0.0F && this.prevRotationYaw == 0.0F) {
+            float f = MathHelper.sqrt_double(x * x + z * z);
+            this.prevRotationYaw = this.rotationYaw = (float)(MathHelper.atan2(x, z) * 180.0 / Math.PI);
+            this.prevRotationPitch = this.rotationPitch = (float)(MathHelper.atan2(y, f) * 180.0 / Math.PI);
+        }
+    }
+
+    @Override
+    public void updateRiderPosition() {
+        this.lastTickPosX = this.posX;
+        this.lastTickPosY = this.posY;
+        this.lastTickPosZ = this.posZ;
+        super.updateRiderPosition();
+        if (this.throwableShake > 0) {
+            this.throwableShake--;
+        }
+
+        if (this.inGround) {
+            if (this.worldObj.getBlockState(new BlockPos(this.xTile, this.yTile, this.zTile)).getBlock() == this.inTile) {
+                this.ticksInGround++;
+                if (this.ticksInGround == 1200) {
+                    this.onChunkLoad();
+                }
+
+                return;
+            }
+
+            this.inGround = false;
+            this.motionX = this.motionX * (this.rand.nextFloat() * 0.2F);
+            this.motionY = this.motionY * (this.rand.nextFloat() * 0.2F);
+            this.motionZ = this.motionZ * (this.rand.nextFloat() * 0.2F);
+            this.ticksInGround = 0;
+            this.ticksInAir = 0;
+        } else {
+            this.ticksInAir++;
+        }
+
+        Vec3 startVec = new Vec3(this.posX, this.posY, this.posZ);
+        Vec3 endVec = new Vec3(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
+        MovingObjectPosition movingObjectPosition = this.worldObj.rayTraceBlocks(startVec, endVec);
+        startVec = new Vec3(this.posX, this.posY, this.posZ);
+        endVec = new Vec3(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
+        if (movingObjectPosition != null) {
+            endVec = new Vec3(movingObjectPosition.hitVec.xCoord, movingObjectPosition.hitVec.yCoord, movingObjectPosition.hitVec.zCoord);
+        }
+
+        if (!this.worldObj.isRemote) {
+            Entity hitEntity = null;
+            List entities = this.worldObj
+                .getEntitiesWithinAABBExcludingEntity(
+                    this, this.getCollisionBoundingBox().addCoord(this.motionX, this.motionY, this.motionZ).expand(1.0, 1.0, 1.0)
+                );
+            double closestDistanceSq = 0.0;
+            EntityLivingBase thrower = this.getThrower();
+
+            for (Entity entity : (Iterable<Entity>)(Object)entities) {
+                if (entity.canAttackWithItem() && (entity != thrower || this.ticksInAir >= 5)) {
+                    float expandAmount = 0.3F;
+                    AxisAlignedBB entityBounds = entity.getCollisionBoundingBox().expand(expandAmount, expandAmount, expandAmount);
+                    MovingObjectPosition entityIntercept = entityBounds.calculateIntercept(startVec, endVec);
+                    if (entityIntercept != null) {
+                        double distanceSq = startVec.squareDistanceTo(entityIntercept.hitVec);
+                        if (distanceSq < closestDistanceSq || closestDistanceSq == 0.0) {
+                            hitEntity = entity;
+                            closestDistanceSq = distanceSq;
+                        }
+                    }
+                }
+            }
+
+            if (hitEntity != null) {
+                movingObjectPosition = new MovingObjectPosition(hitEntity);
+            }
+        }
+
+        if (movingObjectPosition != null) {
+            if (movingObjectPosition.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK && this.worldObj.getBlockState(movingObjectPosition.getBlockPos()).getBlock() == Blocks.portal) {
+                this.setPortal(movingObjectPosition.getBlockPos());
+            } else {
+                this.onImpact(movingObjectPosition);
+            }
+        }
+
+        this.posX = this.posX + this.motionX;
+        this.posY = this.posY + this.motionY;
+        this.posZ = this.posZ + this.motionZ;
+        float horizontalSpeed = MathHelper.sqrt_double(this.motionX * this.motionX + this.motionZ * this.motionZ);
+        this.rotationYaw = (float)(MathHelper.atan2(this.motionX, this.motionZ) * 180.0 / Math.PI);
+        this.rotationPitch = (float)(MathHelper.atan2(this.motionY, horizontalSpeed) * 180.0 / Math.PI);
+
+        while (this.rotationPitch - this.prevRotationPitch < -180.0F) {
+            this.prevRotationPitch -= 360.0F;
+        }
+
+        while (this.rotationPitch - this.prevRotationPitch >= 180.0F) {
+            this.prevRotationPitch += 360.0F;
+        }
+
+        while (this.rotationYaw - this.prevRotationYaw < -180.0F) {
+            this.prevRotationYaw -= 360.0F;
+        }
+
+        while (this.rotationYaw - this.prevRotationYaw >= 180.0F) {
+            this.prevRotationYaw += 360.0F;
+        }
+
+        this.rotationPitch = this.prevRotationPitch + (this.rotationPitch - this.prevRotationPitch) * 0.2F;
+        this.rotationYaw = this.prevRotationYaw + (this.rotationYaw - this.prevRotationYaw) * 0.2F;
+        float drag = 0.99F;
+        float gravity = this.getGravityVelocity();
+        if (this.canTriggerWalking()) {
+            for (int i = 0; i < 4; i++) {
+                float bubbleOffset = 0.25F;
+                this.worldObj
+                    .spawnParticle(
+                        EnumParticleTypes.WATER_BUBBLE,
+                        this.posX - this.motionX * bubbleOffset,
+                        this.posY - this.motionY * bubbleOffset,
+                        this.posZ - this.motionZ * bubbleOffset,
+                        this.motionX,
+                        this.motionY,
+                        this.motionZ
+                    );
+            }
+
+            drag = 0.8F;
+        }
+
+        this.motionX *= drag;
+        this.motionY *= drag;
+        this.motionZ *= drag;
+        this.motionY -= gravity;
+        this.setPosition(this.posX, this.posY, this.posZ);
+    }
+
+    public float getGravityVelocity() {
+        return 0.03F;
+    }
+
+    public abstract void onImpact(MovingObjectPosition p_70184_1_);
+
+    @Override
+    public void writeEntityToNBT(NBTTagCompound tagCompound) {
+        tagCompound.setShort("xTile", (short)this.xTile);
+        tagCompound.setShort("yTile", (short)this.yTile);
+        tagCompound.setShort("zTile", (short)this.zTile);
+        ResourceLocation resourcelocation = Block.blockRegistry.getNameForObject(this.inTile);
+        tagCompound.setString("inTile", resourcelocation == null ? "" : resourcelocation.toString());
+        tagCompound.setByte("shake", (byte)this.throwableShake);
+        tagCompound.setByte("inGround", (byte)(this.inGround ? 1 : 0));
+        if ((this.throwerName == null || this.throwerName.length() == 0) && this.thrower instanceof EntityPlayer) {
+            this.throwerName = this.thrower.getName();
+        }
+
+        tagCompound.setString("ownerName", this.throwerName == null ? "" : this.throwerName);
+    }
+
+    @Override
+    public void readEntityFromNBT(NBTTagCompound tagCompund) {
+        this.xTile = tagCompund.getShort("xTile");
+        this.yTile = tagCompund.getShort("yTile");
+        this.zTile = tagCompund.getShort("zTile");
+        if (tagCompund.hasKey("inTile", 8)) {
+            this.inTile = Block.getBlockFromName(tagCompund.getString("inTile"));
+        } else {
+            this.inTile = Block.getBlockById(tagCompund.getByte("inTile") & 255);
+        }
+
+        this.throwableShake = tagCompund.getByte("shake") & 255;
+        this.inGround = tagCompund.getByte("inGround") == 1;
+        this.thrower = null;
+        this.throwerName = tagCompund.getString("ownerName");
+        if (this.throwerName != null && this.throwerName.length() == 0) {
+            this.throwerName = null;
+        }
+
+        this.thrower = this.getThrower();
+    }
+
+    public EntityLivingBase getThrower() {
+        if (this.thrower == null && this.throwerName != null && this.throwerName.length() > 0) {
+            this.thrower = this.worldObj.getPlayerEntityByName(this.throwerName);
+            if (this.thrower == null && this.worldObj instanceof WorldServer) {
+                try {
+                    Entity entity = ((WorldServer)this.worldObj).getEntityFromUuid(UUID.fromString(this.throwerName));
+                    if (entity instanceof EntityLivingBase) {
+                        this.thrower = (EntityLivingBase)entity;
+                    }
+                } catch (Throwable throwable) {
+                    this.thrower = null;
+                }
+            }
+        }
+
+        return this.thrower;
+    }
+}
