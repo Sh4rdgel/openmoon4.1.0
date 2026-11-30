@@ -3,6 +3,7 @@ package com.moon.client.profiler;
 import com.moon.client.account.MoonClass_ah;
 import com.moon.client.event.impl.puEvent;
 import com.moon.client.module.impl.visual.ESPModule;
+import com.moon.client.module.impl.visual.NametagsModule;
 import com.moon.client.module.impl.visual.StorageEspModule;
 import com.moon.client.util.MoonClass_acj;
 import com.moon.client.util.MoonClass_acs;
@@ -24,16 +25,18 @@ public class MoonClass_psImpl_pu implements MoonClass_ps {
     private static final Minecraft CS = Minecraft.getMinecraft();
     private ESPModule CT;
     private StorageEspModule CU;
+    private NametagsModule Dt;
     private final double[] CV = new double[3];
 
     @Override
     public void sA() {
         if (this.CT == null) {
-            this.CT = (ESPModule)MoonClass_ah.aJ().ak().ah("ESP");
+            this.CT = MoonClass_ah.aJ().ak().f(ESPModule.class);
+            this.Dt = MoonClass_ah.aJ().ak().f(NametagsModule.class);
             this.CU = MoonClass_ah.aJ().ak().f(StorageEspModule.class);
         }
 
-        boolean espEnabled = this.CT.cT();
+        boolean espEnabled = this.CT.cT() || this.Dt.cT();
         boolean storageEspEnabled = this.CU.cT() && this.CU.getUB().value();
         if (espEnabled || storageEspEnabled) {
             RenderManager renderManager = CS.getRenderManager();
@@ -79,7 +82,9 @@ public class MoonClass_psImpl_pu implements MoonClass_ps {
                             tileBox = this.a((TileEntityEnderChest)tileEntity);
                         }
 
-                        if (MoonClass_acj.a(tileBox)) {
+                        if (!MoonClass_acj.a(tileBox)) {
+                            tileEntity.projected(null);
+                        } else {
                             tileEntity.projected(this.a(tileBox, renderManager));
                         }
                     }

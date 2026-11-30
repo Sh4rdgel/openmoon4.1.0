@@ -269,7 +269,7 @@ public class ScaffoldWalkModule extends Module {
     @Override
     public void dW() {
         if (eb.thePlayer != null) {
-            this.nl = eb.thePlayer.getCollisionBoundingBox().minY;
+            this.nl = Math.floor(eb.thePlayer.getCollisionBoundingBox().minY);
             eb.thePlayer.itemSearch.jA();
             this.ng.dW();
             this.nk = eb.thePlayer.inventory.currentItem;
@@ -412,11 +412,9 @@ public class ScaffoldWalkModule extends Module {
     @Subscribe
     public void b(MinecraftRunTickEvent4 event) {
         if (event.dn() == MinecraftRunTickEvent4.PreType.PRE && eb.thePlayer != null) {
-            if (eb.thePlayer.onGround
-                || this.my.value() && eb.gameSettings.keyBindJump.isKeyDown() && !eb.thePlayer.isMoving()
-                || !this.mE.value()
-                || !eb.thePlayer.isMoving()) {
-                this.nl = Math.floor(eb.thePlayer.getCollisionBoundingBox().minY);
+            double playerFloorY = Math.floor(eb.thePlayer.getCollisionBoundingBox().minY);
+            if (!this.hV() || eb.thePlayer.onGround || playerFloorY < this.nl) {
+                this.nl = playerFloorY;
             }
 
             this.np = this.hP() || this.hQ();
@@ -434,6 +432,10 @@ public class ScaffoldWalkModule extends Module {
 
             this.ng.getOL().a(this.nd().value().intValue(), this.nc().value());
         }
+    }
+
+    private boolean hV() {
+        return this.mE.value() && !eb.gameSettings.keyBindJump.isKeyDown();
     }
 
     private boolean hP() {
@@ -498,7 +500,7 @@ public class ScaffoldWalkModule extends Module {
                 eb.thePlayer.setSprinting(false);
             }
 
-            if (this.my.value() && (!this.mE.value() || !eb.thePlayer.isMoving())) {
+            if (this.my.value() && (!this.hV() || !eb.thePlayer.isMoving())) {
                 this.mz.value().tower().jJ();
             }
         } else if (eb.objectMouseOver != null) {
@@ -576,7 +578,7 @@ public class ScaffoldWalkModule extends Module {
             this.nj = false;
         }
 
-        if (this.my.value() && (!this.mE.value() || !eb.thePlayer.isMoving())) {
+        if (this.my.value() && (!this.hV() || !eb.thePlayer.isMoving())) {
             this.mz.value().tower().a(event);
         }
 
@@ -588,7 +590,7 @@ public class ScaffoldWalkModule extends Module {
 
     @Subscribe
     public void a(EntityMoveEntityEvent event) {
-        if (this.my.value() && (!this.mE.value() || !eb.thePlayer.isMoving())) {
+        if (this.my.value() && (!this.hV() || !eb.thePlayer.isMoving())) {
             this.mz.value().tower().a(event);
         }
 

@@ -1,57 +1,31 @@
 package com.moon.client.render;
 
-import lombok.Generated;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.experimental.Accessors;
 
+@AllArgsConstructor(access = AccessLevel.PACKAGE)
+@Accessors(fluent = true)
+@Getter
 public enum RobotoMediumEnum_uq {
-    ROBOTO_MEDIUM(MsdfEnum_uo.MSDF, "Roboto-Medium", 0.2F, 0.04F, -0.99F),
-    INTER_MEDIUM(MsdfEnum_uo.MSDF, "Inter-Medium", 0.35F, 0.05F, -0.97F),
-    INTER_SEMI_BOLD(MsdfEnum_uo.MSDF, "Inter-SemiBold", 0.325F, 0.05F, -0.99F),
-    TAHOMA(MsdfEnum_uo.MSDF, "Tahoma", 0.25F, 0.05F, -0.99F),
-    VERDANA(MsdfEnum_uo.MSDF, "Verdana", 0.25F, 0.05F, -0.99F),
-    SF(MsdfEnum_uo.MSDF, "SanFrancisco", 0.5F, 0.05F, -0.99F),
-    SF_UI(MsdfEnum_uo.MSDF, "SFUI", 0.25F, 0.05F, -0.98F),
-    MATERIAL_ICONS(MsdfEnum_uo.MSDF, "MaterialIcons-Regular", 0.25F, 0.03F, -0.99F),
-    PRODUCT_SANS(MsdfEnum_uo.MSDF, "ProductSans", 0.1F, 0.04F, -0.97F),
-    VOLTE_SEMI_BOLD(MsdfEnum_uo.MSDF, "Volte-SemiBold", 0.15F, 0.04F, -0.99F),
-    MATERIAL_SYMBOLS_OUTLINED_REGULAR(MsdfEnum_uo.MSDF, "MaterialSymbolsOutlined-Regular", 0.3F, 0.03F, -0.99F);
+    ROBOTO_MEDIUM(MsdfEnum_uo.MSDF, "Roboto-Medium", "Roboto-Bold", null, 0.0125F, 0.0F, false),
+    INTER_MEDIUM(MsdfEnum_uo.MSDF, "Inter-Medium", "Inter-Bold", null, 0.02F, 0.0F, false),
+    INTER_SEMI_BOLD(MsdfEnum_uo.MSDF, "Inter-SemiBold", "Inter-ExtraBold", null, 0.0125F, 0.0F, false),
+    TAHOMA(MsdfEnum_uo.MSDF, "Tahoma", null, null, 0.0125F, 0.03125F, false),
+    VERDANA(MsdfEnum_uo.MSDF, "Verdana", null, null, 0.0125F, 0.03125F, false),
+    SF(MsdfEnum_uo.MSDF, "SanFrancisco", null, "wght=700", 0.0125F, 0.0F, false),
+    SF_UI(MsdfEnum_uo.MSDF, "SFUI", null, null, 0.016F, 0.025F, false),
+    MATERIAL_ICONS(MsdfEnum_uo.MSDF, "MaterialIcons-Regular", null, null, 0.008F, 0.01875F, true),
+    PRODUCT_SANS(MsdfEnum_uo.MSDF, "ProductSans", null, null, 0.02F, 0.025F, false),
+    VOLTE_SEMI_BOLD(MsdfEnum_uo.MSDF, "Volte-SemiBold", null, null, 0.0125F, 0.025F, false),
+    MATERIAL_SYMBOLS_OUTLINED_REGULAR(MsdfEnum_uo.MSDF, "MaterialSymbolsOutlined-Regular", null, "wght=700", 0.008F, 0.0F, true);
 
     private final MsdfEnum_uo renderingType;
     private final String path;
+    private final String boldPath;
+    private final String boldVariations;
     private final float smoothness;
     private final float boldModifier;
-    private final float baseWeight;
-
-    @Generated
-    public MsdfEnum_uo renderingType() {
-        return this.renderingType;
-    }
-
-    @Generated
-    public String path() {
-        return this.path;
-    }
-
-    @Generated
-    public float smoothness() {
-        return this.smoothness;
-    }
-
-    @Generated
-    public float boldModifier() {
-        return this.boldModifier;
-    }
-
-    @Generated
-    public float baseWeight() {
-        return this.baseWeight;
-    }
-
-    @Generated
-    RobotoMediumEnum_uq(MsdfEnum_uo renderingType, String path, float smoothness, float boldModifier, float baseWeight) {
-        this.renderingType = renderingType;
-        this.path = path;
-        this.smoothness = smoothness;
-        this.boldModifier = boldModifier;
-        this.baseWeight = baseWeight;
-    }
+    private final boolean symbol;
 }

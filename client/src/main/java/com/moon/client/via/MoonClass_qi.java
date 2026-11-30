@@ -163,6 +163,13 @@ public class MoonClass_qi {
         this.DJ = true;
     }
 
+    public void invalidate() {
+        this.Dv.oq = 0;
+        this.DI = 0;
+        this.DJ = false;
+        this.compiled = false;
+    }
+
     public void ts() {
         if (!this.tt()) {
             Du.error("Illegal task compilation call, no buffers are being overridden");

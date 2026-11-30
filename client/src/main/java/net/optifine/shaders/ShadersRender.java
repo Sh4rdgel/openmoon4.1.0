@@ -313,7 +313,7 @@ public class ShadersRender {
 
             Shaders.checkGLError("shadow postprocess");
             EXTFramebufferObject.glBindFramebufferEXT(36160, Shaders.dfb);
-            GL11.glViewport(0, 0, Shaders.renderWidth, Shaders.renderHeight);
+            GlStateManager.glColorPointer(0, 0, Shaders.renderWidth, Shaders.renderHeight);
             Shaders.activeDrawBuffers = null;
             var5.getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
             Shaders.useProgram(Shaders.ProgramTerrain);

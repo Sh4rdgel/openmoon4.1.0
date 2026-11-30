@@ -18,6 +18,7 @@ import com.moon.client.util.Color_acm;
 import com.moon.client.util.MoonClass_acf;
 import com.moon.client.util.MoonClass_acl;
 import com.moon.client.util.MoonClass_acv;
+import com.moon.client.util.MoonClass_adc;
 import com.moon.client.via.MoonClass_qg;
 import com.moon.events.subscription.Subscribe;
 import java.awt.Color;
@@ -77,7 +78,11 @@ public class MoonClass_ooImpl_or implements MoonClass_oo {
                         module.eg().cw(0.0F);
                     }
                 } else {
-                    module.eg().cw(module.eg().EE());
+                    MoonClass_adc animation = module.eg();
+                    float progress = animation.EE();
+                    float elapsedFraction = event.isCW() ? progress : 1.0F - progress;
+                    animation.cw(progress);
+                    animation.aar(animation.aar() - (long)(elapsedFraction * (float)animation.EF()));
                 }
 
                 this.rj();
@@ -129,11 +134,10 @@ public class MoonClass_ooImpl_or implements MoonClass_oo {
     public void f(MoonClass_qg renderer) {
         this.eo();
         if (this.pr.si().value()) {
+            this.b(renderer, false);
             if (System.currentTimeMillis() - this.zF < 250L) {
                 this.pr.sf(true);
             }
-
-            this.b(renderer, false);
         }
     }
 

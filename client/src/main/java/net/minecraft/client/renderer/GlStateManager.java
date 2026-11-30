@@ -40,6 +40,8 @@ public class GlStateManager {
     private static final GlBlendState blendLockState = new GlBlendState();
     private static boolean ald;
     private static boolean ale = false;
+    private static final int[] anM = new int[4];
+    private static boolean anN;
 
     public static void pushAttrib() {
         GL11.glPushAttrib(8256);
@@ -392,7 +394,37 @@ public class GlStateManager {
     }
 
     public static void glColorPointer(int x, int y, int width, int height) {
+        anM[0] = x;
+        anM[1] = y;
+        anM[2] = width;
+        anM[3] = height;
+        anN = true;
         GL11.glViewport(x, y, width, height);
+    }
+
+    public static int RU() {
+        return RY()[0];
+    }
+
+    public static int RV() {
+        return RY()[1];
+    }
+
+    public static int RW() {
+        return RY()[2];
+    }
+
+    public static int RX() {
+        return RY()[3];
+    }
+
+    private static int[] RY() {
+        if (!anN) {
+            GL11.glGetIntegerv(2978, anM);
+            anN = true;
+        }
+
+        return anM;
     }
 
     public static void colorMask(boolean red, boolean green, boolean blue, boolean alpha) {

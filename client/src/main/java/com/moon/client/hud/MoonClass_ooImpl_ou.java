@@ -2,14 +2,13 @@ package com.moon.client.hud;
 
 import com.moon.client.account.MoonClass_ah;
 import com.moon.client.module.impl.visual.HUDModule;
+import com.moon.client.render.MoonClass_sjImpl_so;
 import com.moon.client.render.MoonClass_sjImpl_sq;
 import com.moon.client.render.MoonClass_sjImpl_sw;
 import com.moon.client.render.MoonClass_un;
-import com.moon.client.render.MoonClass_un_ut;
 import com.moon.client.render.MoonClass_vf_vg;
 import com.moon.client.render.RectangleEnum_sk;
 import com.moon.client.render.RobotoMediumEnum_uq;
-import com.moon.client.util.Color_acm;
 import com.moon.client.util.MoonClass_acf;
 import com.moon.client.via.MoonClass_qd;
 import com.moon.client.via.MoonClass_qg;
@@ -26,7 +25,6 @@ public class MoonClass_ooImpl_ou implements MoonClass_oo {
     private static final float zT = 5.85F;
     private final ResourceLocation zU = new ResourceLocation("logo.png");
     private HUDModule pr = null;
-    private MoonClass_nl bg;
     private boolean zV = false;
 
     @Override
@@ -35,10 +33,6 @@ public class MoonClass_ooImpl_ou implements MoonClass_oo {
 
     @Override
     public void f(MoonClass_qg batch) {
-        if (this.bg == null) {
-            this.bg = MoonClass_ah.aJ().bg();
-        }
-
         this.eo();
         MoonClass_un textFont = this.pr.sg().value().supplier().get();
         MoonClass_un iconFont = MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.MATERIAL_ICONS);
@@ -50,7 +44,8 @@ public class MoonClass_ooImpl_ou implements MoonClass_oo {
             float width = textFont.a(joinedText, 5.85F) + iconFont.a(joinedIcons, 5.85F) + 11.0F;
             float height = textFont.M(5.85F) + 11.0F;
             int color = this.a(0.0F, this.pr, this.pr.sU_2().value(), this.pr.sV_2().value(), this.pr.sW_2().value());
-            batch.a(MoonClass_sjImpl_sq.a(7.25F, 8.25F, width, height, 6.5F, new Color_acm(Color.BLACK.getRGB()).cs(this.bg.pr() ? 0.275F : 0.4F).getRGB()));
+            batch.a(MoonClass_sjImpl_sq.a(7.25F, 8.25F, width, height, 6.5F, -870704614));
+            this.pr.tw().a(MoonClass_sjImpl_so.a(6.75F, 7.75F, width + 1.0F, height + 1.0F, 6.5F, 0.25F, -12763843));
         }
     }
 
@@ -74,8 +69,8 @@ public class MoonClass_ooImpl_ou implements MoonClass_oo {
     @Override
     public void h(MoonClass_qg batch) {
         this.eo();
-        MoonClass_un_ut textFont = (MoonClass_un_ut)this.pr.sg().value().supplier().get();
-        MoonClass_un_ut iconFont = (MoonClass_un_ut)MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.MATERIAL_ICONS);
+        MoonClass_un textFont = this.pr.sg().value().supplier().get();
+        MoonClass_un iconFont = MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.MATERIAL_ICONS);
         if (this.pr.tt() != null && this.pr.sQ_2().value()) {
             switch ((HUDModule.TextType)this.pr.sR_2().value()) {
                 case TEXT:
@@ -114,8 +109,7 @@ public class MoonClass_ooImpl_ou implements MoonClass_oo {
                             hasIcon ? -1 : this.a(0.0F, this.pr, this.pr.sU_2().value(), this.pr.sV_2().value(), this.pr.sW_2().value()),
                             true,
                             false,
-                            0.0F,
-                            -0.02F
+                            0.0F
                         );
                         if (hasIcon) {
                             iconFont.a(
@@ -235,7 +229,7 @@ public class MoonClass_ooImpl_ou implements MoonClass_oo {
             serverIp = yM.getCurrentServerData().serverIP;
         }
 
-        return new String[]{"moon", "9e5f43429c1b7b5f6d732c36ec31bf5c24b940f2".substring(0, 7), MoonClass_ah.aJ().username(), serverIp, Minecraft.getDebugFPS() + " fps"};
+        return new String[]{"moon", "0b672c3ec40805934667bbdd5bae53bbe0189f10".substring(0, 7), MoonClass_ah.aJ().username(), serverIp, Minecraft.getDebugFPS() + " fps"};
     }
 
     private String[] rs() {

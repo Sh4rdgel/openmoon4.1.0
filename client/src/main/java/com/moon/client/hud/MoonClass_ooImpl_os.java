@@ -114,7 +114,7 @@ public class MoonClass_ooImpl_os implements MoonClass_oo {
     private String[] rp() {
         String text = "";
         if (this.pr.ta().value()) {
-            text = text + "§74.1.0 - §f" + "9e5f43429c1b7b5f6d732c36ec31bf5c24b940f2".substring(0, 7) + " §7- " + MoonClass_ah.aJ().username();
+            text = text + "§74.1.1 - §f" + "0b672c3ec40805934667bbdd5bae53bbe0189f10".substring(0, 7) + " §7- " + MoonClass_ah.aJ().username();
         }
 
         return text.split("\n");

@@ -14,6 +14,7 @@ import com.moon.client.module.MoonClass_gl_kj;
 import com.moon.client.module.MoonClass_gl_kk;
 import com.moon.client.module.MoonClass_gl_kl;
 import com.moon.client.module.MoonClass_gl_km;
+import com.moon.client.module.NcpHClipSpeedMode;
 import com.moon.client.setting.MoonClass_yj;
 import com.moon.client.setting.MoonClass_yk_yp;
 import com.moon.client.setting.MoonClass_yk_ys;
@@ -31,7 +32,7 @@ public class SpeedModule extends Module {
     @Getter
     private final MoonClass_yk_yp jk = MoonClass_yk_yp.bj("lower-jump-motion")
         .b("Lower Jump Motion", false)
-        .e(() -> this.jj.value() == SpeedModule.VanillaType.NCP)
+        .e(() -> this.jj.value() == SpeedModule.VanillaType.NCP || this.jj.value() == SpeedModule.VanillaType.NCPHCLIP)
         .yK();
     @Getter
     public final MoonClass_yk_yp jl = MoonClass_yk_yp.bj("wd-damage-boost")
@@ -118,6 +119,7 @@ public class SpeedModule extends Module {
     public enum VanillaType implements MoonClass_yj<SpeedModule>, MoonClass_ym {
         VANILLA("Vanilla", new MoonClass_gl_kj()),
         NCP("NCP", new MoonClass_gl_kf()),
+        NCPHCLIP("NCP hClip", new NcpHClipSpeedMode()),
         WATCHDOG("Watchdog", new MoonClass_gl_km()),
         LEGIT("Legit", new MoonClass_gl_ke()),
         VULCAN("Vulcan", new MoonClass_gl_kl()),

@@ -212,14 +212,14 @@ public class GuiNewChat extends Gui {
             this.customMinecraft = MoonClass_ah.aJ().ak().f(CustomMinecraftModule.class);
         }
 
-        byte fontSize = 9;
+        float fontSize = 8.0F;
         boolean useCustomFont = this.customMinecraft.qy.value() && this.customMinecraft.cT();
         MoonClass_un customFont = MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.INTER_MEDIUM);
         ScaledResolution scaledresolution = new ScaledResolution(this.mc);
         int i = scaledresolution.getScaleFactor();
         float f = this.getChatScale();
-        int j = mouseX / i - 3;
-        int k = mouseY / i - 27;
+        int j = mouseX / i - (useCustomFont ? 7 : 3);
+        int k = mouseY / i - 27 - (useCustomFont ? 4 : 0);
         j = MathHelper.floor_float(j / f);
         k = MathHelper.floor_float(k / f);
         if (j >= 0 && k >= 0) {

@@ -30,6 +30,7 @@ import org.lwjgl.input.Mouse;
 
 public class Display {
     private static final long bxL = System.currentTimeMillis();
+    private static final int bAs = 1;
     private static String title = "Moon Client";
     private static GLContext bxN;
     private static DisplayImplementation display_impl;
@@ -816,10 +817,30 @@ public class Display {
 
     public static void update(boolean processMessages) throws LWJGLException {
         if (isDirty() || processMessages) {
+            long window = aSy();
             DisplayMode mode = getDesktopDisplayMode();
-            int xpos = processMessages ? 0 : current_mode.getWidth() / 2 - mode.getWidth() / 2;
-            int ypos = processMessages ? 0 : current_mode.getHeight() / 2 - mode.getHeight() / 2;
-            GLFW.glfwSetWindowMonitor(aSy(), processMessages ? GLFW.glfwGetPrimaryMonitor() : 0L, xpos, ypos, mode.getWidth(), mode.getHeight(), mode.getFrequency());
+            if (GLFW.glfwGetWindowAttrib(window, 131080) == 1) {
+                GLFW.glfwRestoreWindow(window);
+            }
+
+            GLFW.glfwSetWindowAttrib(window, 131077, processMessages ? 0 : 1);
+            if (processMessages) {
+                int[] monitorX = new int[1];
+                int[] monitorY = new int[1];
+                GLFW.glfwGetMonitorPos(GLFW.glfwGetPrimaryMonitor(), monitorX, monitorY);
+                GLFW.glfwSetWindowMonitor(window, 0L, monitorX[0], monitorY[0], mode.getWidth() + 1, mode.getHeight(), -1);
+            } else {
+                GLFW.glfwSetWindowMonitor(
+                    window,
+                    0L,
+                    current_mode.getWidth() / 2 - mode.getWidth() / 2,
+                    current_mode.getHeight() / 2 - mode.getHeight() / 2,
+                    mode.getWidth(),
+                    mode.getHeight(),
+                    -1
+                );
+            }
+
             bye = processMessages;
         }
     }

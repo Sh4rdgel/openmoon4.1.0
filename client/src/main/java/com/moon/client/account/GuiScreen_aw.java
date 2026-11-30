@@ -43,9 +43,9 @@ public class GuiScreen_aw extends GuiScreen {
     private static final float bB = 20.0F;
     private static final long bC = 400L;
     private static final long bD = 3000L;
-    private static final float bE = 6.0F;
+    private static final float bE = 16.0F;
     @Getter
-    private final MoonClass_nj_np shadow = new MoonClass_nj_np(6.0F);
+    private final MoonClass_nj_np shadow = new MoonClass_nj_np(16.0F);
     private final MoonClass_acc searchField = new MoonClass_acc("Search accounts", "\ue8b6");
     private final MoonClass_acb addButton = new MoonClass_acb("Add", "\ue145", MoonClass_acb.PrimaryType.PRIMARY);
     private final MoonClass_acb directButton = new MoonClass_acb("Direct Login", "\uea77", MoonClass_acb.PrimaryType.SECONDARY);

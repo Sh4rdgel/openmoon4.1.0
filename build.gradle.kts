@@ -2,7 +2,7 @@ import java.util.zip.ZipFile
 
 allprojects {
     group = "com.moon"
-    version = "4.1.0"
+    version = "4.1.1"
 
     repositories {
         mavenCentral()

@@ -1,0 +1,19 @@
+path("")
+data([
+    position {
+        size = 2,
+        dataType = FLOAT
+    },
+    local {
+        size = 2,
+        dataType = FLOAT
+    },
+    pixelSize {
+        size = 2,
+        dataType = FLOAT
+    },
+    glyph {
+        size = 3,
+        dataType = FLOAT
+    },
+])

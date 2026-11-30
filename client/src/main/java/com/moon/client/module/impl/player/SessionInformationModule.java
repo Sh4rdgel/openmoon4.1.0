@@ -24,10 +24,10 @@ import com.moon.client.module.WrappedSessionMeta;
 import com.moon.client.module.impl.visual.ClickGUIModule;
 import com.moon.client.module.impl.visual.HUDModule;
 import com.moon.client.profiler.MoonClass_pr;
+import com.moon.client.render.GlyphMetrics;
 import com.moon.client.render.MoonClass_sjImpl_sq;
 import com.moon.client.render.MoonClass_sjImpl_sv;
-import com.moon.client.render.MoonClass_un_ut;
-import com.moon.client.render.MoonClass_us;
+import com.moon.client.render.MoonClass_un;
 import com.moon.client.render.RectangleEnum_sk;
 import com.moon.client.render.RobotoMediumEnum_uq;
 import com.moon.client.setting.MoonClass_yk_yp;
@@ -204,7 +204,7 @@ public class SessionInformationModule extends Module {
             }
 
             if (this.nX) {
-                MoonClass_un_ut iconFont = (MoonClass_un_ut)MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.MATERIAL_SYMBOLS_OUTLINED_REGULAR);
+                MoonClass_un iconFont = MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.MATERIAL_SYMBOLS_OUTLINED_REGULAR);
                 if (this.nO == null) {
                     this.nO = MoonClass_ah.aJ().ak().f(ClickGUIModule.class);
                 }
@@ -274,9 +274,9 @@ public class SessionInformationModule extends Module {
                     String entryText = entry.message().get();
                     String entryIcon = entry.icon();
                     float iconOffset = entry.offset();
-                    MoonClass_us glyphMetrics = iconFont.getJk().getJs().b(entryIcon.charAt(0));
-                    float glyphWidth = glyphMetrics.advance() * 9.0F;
-                    float glyphHeight = glyphMetrics.Jh() * 9.0F;
+                    GlyphMetrics glyphMetrics = iconFont.aq(entryIcon.codePointAt(0));
+                    float glyphWidth = glyphMetrics == null ? 0.0F : glyphMetrics.advance() * 9.0F;
+                    float glyphHeight = glyphMetrics == null ? 0.0F : (glyphMetrics.height() + 0.64F) * 9.0F;
                     MoonClass_pa.AM.c(this.nG, entryText, 6.25F, scaledX + 6.0F + iconSize + 4.0F, rowY + 5.5F, textColor);
                     iconFont.c(this.nH, entryIcon, 9.0F, scaledX + 6.0F + iconSize / 2.0F - glyphWidth / 2.0F, rowY + iconSize / 2.0F - glyphHeight / 4.0F - iconOffset, -2236963);
                     this.nF.a(MoonClass_sjImpl_sq.a(scaledX + 6.0F, rowY, iconSize, iconSize, 4.5F, 1073741824));

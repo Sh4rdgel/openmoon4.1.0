@@ -2,8 +2,6 @@ package net.minecraft.client.renderer.texture;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
-import com.moon.client.account.MoonClass_ah;
-import com.moon.client.render.MoonClass_up;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -164,14 +162,6 @@ public class TextureManager implements ITickable, IResourceManagerReloadListener
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.fontRendererObj != null) {
             mc.fontRendererObj.LI();
-        }
-
-        MoonClass_ah moonClient = MoonClass_ah.aJ();
-        if (moonClient != null) {
-            MoonClass_up fontManager = moonClient.aP();
-            if (fontManager != null) {
-                fontManager.wD();
-            }
         }
     }
 

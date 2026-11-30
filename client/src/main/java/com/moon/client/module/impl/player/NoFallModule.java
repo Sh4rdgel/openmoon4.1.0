@@ -10,7 +10,9 @@ import com.moon.client.module.MoonClass_gl_ln;
 import com.moon.client.module.MoonClass_gl_lo;
 import com.moon.client.module.MoonClass_gl_lp;
 import com.moon.client.module.MoonClass_gl_lq;
+import com.moon.client.module.PacketNoFallMode;
 import com.moon.client.setting.MoonClass_yj;
+import com.moon.client.setting.MoonClass_yk_yp;
 import com.moon.client.setting.MoonClass_yk_yx;
 import com.moon.client.setting.MoonClass_ym;
 import com.moon.events.subscription.Subscribe;
@@ -20,6 +22,11 @@ public class NoFallModule extends Module {
     private final MoonClass_yk_yx<NoFallModule.VanillaType> mq = MoonClass_yk_yx.a("mode", NoFallModule.VanillaType.class, this)
         .b("Mode", NoFallModule.VanillaType.VANILLA)
         .zd();
+    public final MoonClass_yk_yp my = MoonClass_yk_yp.bj("nofall-packet-setground")
+        .b("Set Ground", true)
+        .bk("Sets the packet's ground state to true")
+        .e(() -> this.mq.value() == NoFallModule.VanillaType.PACKET)
+        .yK();
 
     public NoFallModule(String name, String displayName, String text, CombatEnum_gk category) {
         super(name, displayName, text, category);
@@ -32,6 +39,7 @@ public class NoFallModule extends Module {
 
     public enum VanillaType implements MoonClass_yj<NoFallModule>, MoonClass_ym {
         VANILLA("Vanilla", new MoonClass_gl_lo()),
+        PACKET("Packet", new PacketNoFallMode()),
         FLAG("Flag", new MoonClass_gl_ln()),
         VERUS("Verus", new MoonClass_gl_lp()),
         BLINK("Blink", new MoonClass_gl_ll()),

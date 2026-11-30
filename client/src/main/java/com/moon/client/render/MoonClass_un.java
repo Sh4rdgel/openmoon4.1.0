@@ -5,6 +5,7 @@ import java.awt.Color;
 
 public abstract class MoonClass_un {
     private static final float IT = 0.5F;
+    public static final float JZ = 0.32F;
 
     public abstract void a(MoonClass_qg batch, String text, float size, float x, float y, int color, boolean applyColorCodes, boolean shadow, float weightOffset);
 
@@ -39,6 +40,10 @@ public abstract class MoonClass_un {
     public abstract float b(String text, float size);
 
     public abstract float M(float size);
+
+    public abstract float aN(float size);
+
+    public abstract GlyphMetrics aq(int codePoint);
 
     public String a(String text, int maxWidth, float size, boolean reverse) {
         StringBuilder builder = new StringBuilder();

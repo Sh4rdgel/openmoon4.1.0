@@ -1,13 +1,13 @@
 package com.moon.client.render;
+
+import java.util.Arrays;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
+import lombok.Generated;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
-
-import java.util.Arrays;
-import lombok.Generated;
 
 @AllArgsConstructor(access = AccessLevel.PACKAGE)
 public class FontRenderContext {
@@ -25,6 +25,7 @@ public class FontRenderContext {
     @Accessors(fluent = true)
     @Getter
     private int IR;
+    private int JU;
     @Accessors(fluent = true)
     @Getter
     @Setter
@@ -48,8 +49,8 @@ public class FontRenderContext {
                     formatIndex = 15;
                 }
 
-                int alpha = this.IQ >> 24 & 0xFF;
-                this.IR = IM[formatIndex] + (alpha << 24);
+                this.JU = formatIndex;
+                this.IR = k(formatIndex, this.IQ);
             } else {
                 switch (formatIndex) {
                     case 16:
@@ -69,6 +70,7 @@ public class FontRenderContext {
                         break;
                     case 21:
                         this.IR = this.IQ;
+                        this.JU = -1;
                         this.IO.si();
                 }
             }
@@ -79,9 +81,24 @@ public class FontRenderContext {
         }
     }
 
+    public static int k(int colorIndex, int baseColor) {
+        int alpha = baseColor >> 24 & 0xFF;
+        return IM[colorIndex] + (alpha << 24);
+    }
+
+    @Generated
+    private static int wu() {
+        return -1;
+    }
+
     @Generated
     public static FontRenderContext.FontRenderContextBuilder builder() {
         return new FontRenderContext.FontRenderContextBuilder();
+    }
+
+    @Generated
+    public int colorCode() {
+        return this.JU;
     }
 
     static {
@@ -119,14 +136,30 @@ public class FontRenderContext {
         @Setter
         @Generated
         private int renderedColor;
+        @Generated
+        private boolean JW;
+        @Generated
+        private int JX;
         @Accessors(fluent = true)
         @Setter
         @Generated
         private boolean applyColorCodes;
 
         @Generated
+        public FontRenderContext.FontRenderContextBuilder ap(int colorCode) {
+            this.JX = colorCode;
+            this.JW = true;
+            return this;
+        }
+
+        @Generated
         public FontRenderContext build() {
-            return new FontRenderContext(this.IP, this.initialColor, this.renderedColor, this.applyColorCodes);
+            int resolvedColorCode = this.JX;
+            if (!this.JW) {
+                resolvedColorCode = FontRenderContext.wu();
+            }
+
+            return new FontRenderContext(this.IP, this.initialColor, this.renderedColor, resolvedColorCode, this.applyColorCodes);
         }
 
         @Generated
@@ -138,6 +171,8 @@ public class FontRenderContext {
                 + this.initialColor
                 + ", renderedColor="
                 + this.renderedColor
+                + ", colorCode$value="
+                + this.JX
                 + ", applyColorCodes="
                 + this.applyColorCodes
                 + ")";

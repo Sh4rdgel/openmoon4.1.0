@@ -1,6 +1,6 @@
 # OpenMoon
 
-Open-source reconstruction of **Moon Client 4.1.0** (Minecraft 1.8.9, OptiFine 1.8.9 HD U M5, LWJGL 3.4.3, Java 27).
+Open-source reconstruction of **Moon Client 4.1.1** (Minecraft 1.8.9, OptiFine 1.8.9 HD U M5, LWJGL 3.4.3 + HarfBuzz, Java 27).
 
 The project builds cleanly from source via Gradle into the full client JAR and its four companion libraries, while keeping the reconstructed vendor security module strictly isolated and detached from the client runtime.
 
@@ -14,11 +14,11 @@ The project builds cleanly from source via Gradle into the full client JAR and i
 
 ```text
 openmoon/
-├── client/                     # Moon Client 4.1.0 (Minecraft 1.8.9 + OptiFine M5 + Moon + LWJGL 2->3 shim)
+├── client/                     # Moon Client 4.1.1 (Minecraft 1.8.9 + OptiFine M5 + Moon + LWJGL 2->3 shim)
 │   ├── libs/                   # Pinned modified third-party jars (patched-authlib, ViaBackwards, ViaRewind)
 │   └── src/
 │       ├── main/java/          # Deobfuscated Java 27 source (Lombok annotations restored)
-│       ├── main/resources/     # Shaders, MSDF fonts, assets, Log4j2 config
+│       ├── main/resources/     # Shaders, GPU SLUG TTF fonts, assets, Log4j2 config
 │       └── test/java/          # ASM bytecode vendor-isolation verification test
 ├── libs/                       # Moon companion libraries (Java 17)
 │   ├── commons/                # com.moon.commons (0.1.1)
@@ -29,33 +29,41 @@ openmoon/
 │   ├── java/                   # com.moon.security.API JNI declarations + signature tests
 │   └── native/                 # Reconstructed api_native Rust cdylib (rustc 1.68.0)
 └── mappings/
-    └── moon-4.1.0.tiny         # Bijective Tiny v2 mapping (3,920 classes, fields, methods)
+    └── moon-4.1.1.tiny         # Bijective Tiny v2 mapping (3,942 classes, fields, methods)
 ```
+
+---
+
+## What Changed in 4.1.1
+
+- **GPU SLUG + HarfBuzz vector text engine:** Replaced the MSDF bitmap font system (14 classes, 29 PNG/JSON/shader assets) with an on-GPU SLUG quadratic-Bezier rasterizer (`SlugFontManager`, `SlugFontFace`, `SlugGlyphOutlineExtractor`, `SlugBandBuilder`, `SlugDataTexture`, `SlugGlyphAtlas`, `SlugRasterizer`, `SlugFontRenderer`) backed by LWJGL 3.4.3 HarfBuzz (`lwjgl-harfbuzz`), 14 TTF fonts under `engine/font/ttf/`, and `slug_raster`/`slug_text` shaders.
+- **New modules & modes:** Added `AntiPlateModule`, `FastUseModule` (`Vanilla`, `Timer`, `Test`), `NcpHClipSpeedMode` (`NCP hClip` for `SpeedModule`), and `PacketNoFallMode` (`Packet` + `Set Ground` for `NoFallModule`).
+- **Module, HUD & renderer updates:** Added silent timer boost to `FlightModule` (`Old Watchdog`), delay queue to `AutoPlayModule`, jump-key aware keep-Y/tower handling in `ScaffoldWalkModule`, redesigned rounded HUD cards in `CustomMinecraftModule`, `GlStateManager` viewport caching synced across OptiFine `Shaders`/`ShadersRender`, borderless fullscreen window handling in `Display.update`, and `NametagsModule` + off-screen chest projection cleanup.
 
 ---
 
 ## Protections Used & How They Were Defeated
 
-Moon Client 4.1.0 combines **Java bytecode obfuscation** on the client JAR with **VMProtect** on two bundled Rust JNI native libraries (`moon-api-linux.so` and `moon-api-win64.dll`).
+Moon Client 4.1.1 combines **Java bytecode obfuscation** on the client JAR with **VMProtect** on two bundled Rust JNI native libraries (`moon-api-linux.so` and `moon-api-win64.dll`, unchanged from 4.1.0).
 
 ### 1. Java Layer (`client.jar` — ProGuard)
 
 #### Protections Present
-- **Aggressive name obfuscation & package flattening (`-repackageclasses ''`):** 3,765 of 3,920 classes were collapsed into the default package with 1–3 letter class, field, and method names (only `org/lwjgl/**` and `paulscode/sound/libraries/**` kept package prefixes).
+- **Aggressive name obfuscation & package flattening (`-repackageclasses ''`):** Nearly all client classes (3,787 of 3,942 in 4.1.1) were collapsed into the default package with 1–3 letter class, field, and method names (only `org/lwjgl/**` and `paulscode/sound/libraries/**` kept package prefixes).
 - **Stripped debug info:** `SourceFile`, `LineNumberTable`, `LocalVariableTable`, and `LocalVariableTypeTable` were removed from all client classes (the four Moon companion libraries in `libs/` shipped unobfuscated with full debug tables).
-- **Java-keyword identifiers:** 12 classes, fields, and methods were renamed to `do` and `if` — valid in JVM bytecode, but syntax errors in Java source to break naive decompilation.
-- **Hidden bridges & visibility narrowing:** `ACC_BRIDGE` flags were stripped from 295 synthetic covariant/erased bridge methods while their target implementations were renamed, and ProGuard narrowed visibility across classes that shared the flattened default package.
-- **No heavy Java anti-reverse-engineering:** There was no string encryption, control-flow flattening, invokedynamic call-site hiding, or custom classloader in `client.jar`. Additionally, nothing in the shipped 4.1.0 Java bytecode references or loads `com.moon.security.API` or the bundled natives.
+- **Java-keyword identifiers:** Classes, fields, and methods were renamed to `do` and `if` — valid in JVM bytecode, but syntax errors in Java source to break naive decompilation.
+- **Hidden bridges & visibility narrowing:** `ACC_BRIDGE` flags were stripped from 298 synthetic covariant/erased bridge methods while their target implementations were renamed, and ProGuard narrowed visibility across classes that shared the flattened default package.
+- **No heavy Java anti-reverse-engineering:** There is no string encryption, control-flow flattening, invokedynamic call-site hiding, or custom classloader in `client.jar`. Additionally, nothing in the shipped 4.1.1 Java bytecode references or loads `com.moon.security.API` or the bundled natives.
 
 #### How It Was Defeated
-1. **Structural & call-graph matching against public references:** Matched `client.jar` classes against official Minecraft 1.8.9, MCP 9.18, OptiFine 1.8.9 HD U M5, LWJGL 2.9.4, and Paul Lamb SoundSystem using name-agnostic member fingerprints, string constants, inheritance hierarchies, and ProGuard's alphabetical package boundary (`a..aeb` for Moon classes vs. `aec+` for vanilla/OptiFine). This mechanically recovered **2,654 / 3,920** public classes, **12,428** fields, and **19,665** methods.
-2. **Evidence-based naming of Moon-owned code:** Recovered Moon class and member names from surviving bytecode evidence — Lombok `@ToString`/`@Builder` class literals, 24 Java `record` component names, 65 module registrations in `MoonClient`, 188 Lua function registrations (`ZeroArgFunction`/`OneArgFunction`/`VarArgFunction`), 118 enums, 77 `@Subscribe` event classes, and 11 commands — producing a complete bijective Tiny v2 mapping (`mappings/moon-4.1.0.tiny`).
-3. **Bytecode pre-passes & ASM remapping:** Remapped `client.jar` at the bytecode level before decompiling: resolved all 12 keyword identifiers, re-linked all 295 hidden bridge methods, propagated cross-package override visibility, preserved all unobfuscated LWJGL 3 JNI native names (`GL11`, `GL15`, `GL20`, `ARBShaderObjects`, `AL`, `ALC10`), and audited the entire 3,920-class inheritance graph against original bytecode to reach **0 false or broken overrides**.
+1. **Structural & call-graph matching against public references:** Matched `client.jar` classes against official Minecraft 1.8.9, MCP 9.18, OptiFine 1.8.9 HD U M5, LWJGL 2.9.4, and Paul Lamb SoundSystem using name-agnostic member fingerprints, string constants, inheritance hierarchies, and ProGuard's alphabetical package boundary (`a..aem` for Moon classes vs. `aen+` for vanilla/OptiFine). Incremental updates (4.1.0 → 4.1.1) are tracked via structural fingerprinting and iterative caller/field co-refinement across all 3,942 classes.
+2. **Evidence-based naming of Moon-owned code:** Recovered Moon class and member names from surviving bytecode evidence — Lombok `@ToString`/`@Builder` class literals, 34 Java `record` component names, 67 module registrations in `MoonClient`, 188 Lua function registrations (`ZeroArgFunction`/`OneArgFunction`/`VarArgFunction`), enums, `@Subscribe` event classes, and commands — producing a complete bijective Tiny v2 mapping (`mappings/moon-4.1.1.tiny`).
+3. **Bytecode pre-passes & ASM remapping:** Remapped `client.jar` at the bytecode level before decompiling: resolved all keyword identifiers, re-linked all 298 hidden bridge methods, propagated cross-package override visibility, preserved all unobfuscated LWJGL 3 JNI native names (`GL11`, `GL15`, `GL20`, `ARBShaderObjects`, `AL`, `ALC10`), and audited the entire 3,942-class inheritance graph against original bytecode to reach **0 false or broken overrides**.
 4. **Decompilation, Lombok restoration & local-variable recovery:**
    - Decompiled with Vineflower 1.12.0, fixed Java 27 compilation and decompiler narrowing issues (e.g., `byte` loop-counter overflows and raw generic casts), and hoisted 188 `Lua*Func` local classes back to member classes so bytecode class names match.
-   - Replaced **2,030** Lombok `@Generated` boilerplate members across 333 files back into real Lombok annotations (`@Getter`, `@Setter`, `@Builder`, `@ToString`, `@EqualsAndHashCode`, `@SneakyThrows`, constructors).
-   - Recovered **60,269** client parameter and local-variable names via MCP 9.18 source alignment (38,529) and AST-verified naming passes (21,740), verified with `-g:none` class-byte equivalence checks, leaving **0 `varN`** placeholders across Moon, SoundSystem, LWJGL shim, and Vanilla code.
-   - Normalized ASM bytecode verification reached **92.34%** exact instruction-for-instruction method parity across 31,731 methods (and **59 / 59** byte-for-byte exact classes across the four Moon libraries).
+   - Replaced Lombok `@Generated` boilerplate members back into real Lombok annotations (`@Getter`, `@Setter`, `@Builder`, `@ToString`, `@EqualsAndHashCode`, `@SneakyThrows`, constructors).
+   - Recovered client parameter and local-variable names via MCP 9.18 source alignment and AST-verified naming passes, leaving **0 `varN`** placeholders across Moon, SoundSystem, LWJGL shim, and Vanilla code.
+   - Normalized ASM bytecode verification reached **92.28%** exact (**92.52%** including slot/label-only) instruction-for-instruction method parity across 31,913 methods (and **59 / 59** byte-for-byte exact classes across the four Moon libraries).
 
 ---
 
@@ -106,8 +114,8 @@ Both shipped natives are Rust `cdylib` builds (`api_native`, compiled with `rust
 ```
 
 Outputs:
-- `client/build/libs/client-4.1.0.jar`
-- `libs/*/build/libs/client-*.jar`
+- `client/build/libs/client-4.1.1.jar`
+- `libs/*/build/libs/*-4.1.1.jar`
 
 ### Build & Test Isolated Native Module (Optional)
 ```bash

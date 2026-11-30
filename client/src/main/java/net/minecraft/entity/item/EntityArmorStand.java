@@ -586,7 +586,7 @@ public class EntityArmorStand extends EntityLivingBase {
     }
 
     @Override
-    public boolean isImmuneToExplosions() {
+    public boolean isImmuneToExplosions_2() {
         return this.isSneaking();
     }
 

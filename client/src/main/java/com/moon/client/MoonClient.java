@@ -64,6 +64,7 @@ import com.moon.client.module.impl.exploit.DisablerModule;
 import com.moon.client.module.impl.exploit.PacketSnifferModule;
 import com.moon.client.module.impl.exploit.PingSpoofModule;
 import com.moon.client.module.impl.exploit.TickbaseModule;
+import com.moon.client.module.impl.movement.AntiPlateModule;
 import com.moon.client.module.impl.movement.AntiVoidModule;
 import com.moon.client.module.impl.movement.FlightModule;
 import com.moon.client.module.impl.movement.LongJumpModule;
@@ -84,6 +85,7 @@ import com.moon.client.module.impl.player.AutoToolModule;
 import com.moon.client.module.impl.player.BedBreakerModule;
 import com.moon.client.module.impl.player.ChestStealerModule;
 import com.moon.client.module.impl.player.FastPlaceModule;
+import com.moon.client.module.impl.player.FastUseModule;
 import com.moon.client.module.impl.player.GuiMoveModule;
 import com.moon.client.module.impl.player.InventoryManagerModule;
 import com.moon.client.module.impl.player.MiddleClickFriendsModule;
@@ -254,6 +256,7 @@ public class MoonClient {
                                 new TargetStrafeModule("TargetStrafe", "Target Strafe", "Strafes around the current kill aura target", CombatEnum_gk.MOVEMENT)
                             );
                             moduleManager.a(new AntiVoidModule("AntiVoid", "Anti Void", "Prevents you from falling into the void", CombatEnum_gk.MOVEMENT));
+                            moduleManager.a(new AntiPlateModule("AntiPlate", "Anti Plate", "Fly Variant", CombatEnum_gk.MOVEMENT));
                             moduleManager.a(new PointersModule("Pointers", "Pointers", "Draws out of fov pointers towards entities", CombatEnum_gk.VISUAL));
                             moduleManager.a(new LongJumpModule("LongJump", "Long Jump", "Lets you jump further", CombatEnum_gk.MOVEMENT));
                             moduleManager.a(new SpiderModule("Spider", "Spider", "Lets you climb walls", CombatEnum_gk.MOVEMENT));
@@ -279,6 +282,7 @@ public class MoonClient {
                             moduleManager.a(new AutoRespawnModule("AutoRespawn", "Auto Respawn", "Respawns you automatically", CombatEnum_gk.PLAYER));
                             moduleManager.a(new AntiBlindModule("AntiBlind", "Anti Blind", "Removes any blindness-effects", CombatEnum_gk.PLAYER));
                             moduleManager.a(new AutoPlayModule("AutoPlay", "Auto Play", "Automatically rejoins the gamemode you won/died in", CombatEnum_gk.PLAYER));
+                            moduleManager.a(new FastUseModule("FastUse", "Fast Use", "Attempts to speed up eating/drinking", CombatEnum_gk.PLAYER));
                             moduleManager.a(new NametagsModule("Nametags", "Nametags", "Renders information about an entity over the entity", CombatEnum_gk.VISUAL));
                             moduleManager.a(new GlintModule("Glint", "Glint", "Allows you to customize the glint colors", CombatEnum_gk.VISUAL));
                             moduleManager.a(

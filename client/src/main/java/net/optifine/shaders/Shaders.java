@@ -3372,7 +3372,7 @@ public class Shaders {
     public static void beginRenderPass(int var0, float var1, long var2) {
         if (!isShadowPass) {
             EXTFramebufferObject.glBindFramebufferEXT(36160, dfb);
-            GL11.glViewport(0, 0, renderWidth, renderHeight);
+            GlStateManager.glColorPointer(0, 0, renderWidth, renderHeight);
             activeDrawBuffers = null;
             ShadersTex.bindNSTextures(defaultTexture.getMultiTexID());
             useProgram(ProgramTextured);
@@ -3383,9 +3383,9 @@ public class Shaders {
     public static void setViewport(int var0, int var1, int var2, int var3) {
         GlStateManager.colorMask(true, true, true, true);
         if (isShadowPass) {
-            GL11.glViewport(0, 0, shadowMapWidth, shadowMapHeight);
+            GlStateManager.glColorPointer(0, 0, shadowMapWidth, shadowMapHeight);
         } else {
-            GL11.glViewport(0, 0, renderWidth, renderHeight);
+            GlStateManager.glColorPointer(0, 0, renderWidth, renderHeight);
             EXTFramebufferObject.glBindFramebufferEXT(36160, dfb);
             isRenderingDfb = true;
             GlStateManager.disableDepth();
@@ -3546,7 +3546,7 @@ public class Shaders {
         SMath.invertMat4FBFA(modelViewInverse.position(0), modelView.position(0), faModelViewInverse, faModelView);
         modelView.position(0);
         modelViewInverse.position(0);
-        GL11.glViewport(0, 0, shadowMapWidth, shadowMapHeight);
+        GlStateManager.glColorPointer(0, 0, shadowMapWidth, shadowMapHeight);
         GL11.glMatrixMode(5889);
         GL11.glLoadIdentity();
         if (shadowMapIsOrtho) {
@@ -3875,14 +3875,14 @@ public class Shaders {
             int var2 = (int)(renderHeight * var0.getOffsetY());
             int var3 = (int)(renderWidth * var0.getScale());
             int var4 = (int)(renderHeight * var0.getScale());
-            GL11.glViewport(var1, var2, var3, var4);
+            GlStateManager.glColorPointer(var1, var2, var3, var4);
         }
     }
 
     private static void postDrawComposite() {
         RenderScale var0 = activeProgram.getRenderScale();
         if (var0 != null) {
-            GL11.glViewport(0, 0, renderWidth, renderHeight);
+            GlStateManager.glColorPointer(0, 0, renderWidth, renderHeight);
         }
     }
 
@@ -3890,7 +3890,7 @@ public class Shaders {
         isRenderingDfb = false;
         mc.getFramebuffer().bindFramebuffer(true);
         OpenGlHelper.glFramebufferTexture2D(OpenGlHelper.GL_FRAMEBUFFER, OpenGlHelper.GL_COLOR_ATTACHMENT0, 3553, mc.getFramebuffer().framebufferTexture, 0);
-        GL11.glViewport(0, 0, mc.displayWidth, mc.displayHeight);
+        GlStateManager.glColorPointer(0, 0, mc.displayWidth, mc.displayHeight);
         if (EntityRenderer.anaglyphEnable) {
             boolean var0 = EntityRenderer.shaderCount != 0;
             GlStateManager.colorMask(var0, !var0, !var0, true);

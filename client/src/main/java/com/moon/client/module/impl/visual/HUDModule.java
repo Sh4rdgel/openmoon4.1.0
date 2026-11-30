@@ -594,7 +594,7 @@ public class HUDModule extends Module {
     }
 
     public enum RobotoType implements MoonClass_ym {
-        ROBOTO("Roboto", () -> MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.ROBOTO_MEDIUM)),
+        ROBOTO("Inter", () -> MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.INTER_MEDIUM)),
         PRODUCT_SANS("Product Sans", () -> MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.PRODUCT_SANS)),
         SF_UI("San Francisco", () -> MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.SF_UI)),
         VOLTE("Volte", () -> MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.VOLTE_SEMI_BOLD));

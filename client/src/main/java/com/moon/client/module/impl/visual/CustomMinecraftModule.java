@@ -1,5 +1,4 @@
 package com.moon.client.module.impl.visual;
-import lombok.Getter;
 
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
@@ -7,31 +6,37 @@ import com.moon.client.account.MoonClass_ah;
 import com.moon.client.event.impl.GuiIngameRenderGameOverlayEvent;
 import com.moon.client.event.impl.GuiIngameRenderGameOverlayEvent2;
 import com.moon.client.event.impl.GuiIngameRenderGameOverlayEvent4;
+import com.moon.client.event.impl.GuiIngameRenderGameOverlayEvent4.PreType;
 import com.moon.client.event.impl.niRenderEvent;
 import com.moon.client.event.impl.nlEvent;
 import com.moon.client.hud.MoonClass_nl;
 import com.moon.client.hud.MoonClass_nm;
 import com.moon.client.module.CombatEnum_gk;
 import com.moon.client.module.Module;
+import com.moon.client.render.MoonClass_sjImpl_so;
 import com.moon.client.render.MoonClass_sjImpl_sq;
 import com.moon.client.render.MoonClass_un;
 import com.moon.client.render.RectangleEnum_sk;
 import com.moon.client.render.RobotoMediumEnum_uq;
 import com.moon.client.setting.MoonClass_yk_yp;
 import com.moon.client.setting.MoonClass_yk_yy;
+import com.moon.client.ui.MoonClass_aah;
 import com.moon.client.util.MoonClass_acv;
 import com.moon.client.via.MoonClass_qg;
+import com.moon.client.via.MoonClass_qh;
 import com.moon.events.priority.Priority;
 import com.moon.events.subscription.Subscribe;
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.stream.Collectors;
+import lombok.Generated;
+import lombok.Getter;
 import net.minecraft.client.gui.ChatLine;
 import net.minecraft.client.gui.GuiNewChat;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayer.EnumChatVisibility;
 import net.minecraft.scoreboard.Score;
 import net.minecraft.scoreboard.ScoreObjective;
 import net.minecraft.scoreboard.ScorePlayerTeam;
@@ -51,11 +56,26 @@ public class CustomMinecraftModule extends Module {
     @Getter
     private final MoonClass_yk_yp qx = MoonClass_yk_yp.bj("scoreboard").b("Scoreboard", true).yK();
     @Getter
-    public final MoonClass_yk_yp qy = MoonClass_yk_yp.bj("chat").b("Chat", true).c((oldValue, newValue) -> {
+    public final MoonClass_yk_yp qy = MoonClass_yk_yp.bj("chat").b("Chat", true).c((setting, value) -> {
         if (eb.ingameGUI != null) {
             eb.ingameGUI.getChatGUI().refreshChat();
         }
     }).yK();
+    public static final float qH_411_1 = 8.0F;
+    public static final int qI_411_1 = 7;
+    public static final int qJ = 4;
+    private static final float qK = 6.0F;
+    private static final float qL = 2.0F;
+    private static final float qM = 3.0F;
+    private static final float qN = 4.0F;
+    private static final float qO = 3.0F;
+    private static final float qP = 100.0F;
+    private static final float qQ = 6.0F;
+    private static final float qR = 12.0F;
+    private static final float qS = 8.5F;
+    private static final float qT = 2.0F;
+    private static final float qU = 10.0F;
+    private static final float qV = 8.0F;
     @Getter
     private CameraModule camera;
     @Getter
@@ -66,6 +86,8 @@ public class CustomMinecraftModule extends Module {
     private MoonClass_qg qA;
     @Getter
     private MoonClass_qg qB;
+    private MoonClass_qg qZ;
+    private MoonClass_qg ra;
     @Getter
     private MoonClass_qg qC;
     @Getter
@@ -83,12 +105,12 @@ public class CustomMinecraftModule extends Module {
     @Getter
     private float qI;
 
-    public CustomMinecraftModule(String name, String label, String description, CombatEnum_gk category) {
-        super(name, label, description, category);
-        MoonClass_nm timer = new MoonClass_nm();
+    public CustomMinecraftModule(String name, String alias, String description, CombatEnum_gk category) {
+        super(name, alias, description, category);
+        MoonClass_nm ticker = new MoonClass_nm();
         new Thread(() -> {
             while (true) {
-                timer.C(20);
+                ticker.C(20);
                 this.qz = true;
             }
         }).start();
@@ -110,24 +132,19 @@ public class CustomMinecraftModule extends Module {
             this.camera = MoonClass_ah.aJ().ak().f(CameraModule.class);
         }
 
-        if (event.getDH() == GuiIngameRenderGameOverlayEvent4.PreType.PRE) {
+        if (event.getDH() == PreType.PRE) {
             if (this.qz) {
-                MoonClass_un font = MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.INTER_MEDIUM);
-                if (this.qA != null) {
-                    this.qA.Dq().rV();
+                for (MoonClass_qg batch : this.lb()) {
+                    if (batch != null) {
+                        batch.Dq().rV();
+                    }
                 }
 
-                if (this.qB != null) {
-                    this.qB.Dq().rV();
-                }
-
-                if (this.qC != null) {
-                    this.qC.Dq().rV();
-                }
-
-                this.qA = MoonClass_qg.tf().b(RectangleEnum_sk.MSDF).b(font).tl().tj().tm();
-                this.qB = MoonClass_qg.tf().b(RectangleEnum_sk.ROUNDED_RECTANGLE).tl().tj().tm();
-                this.qC = MoonClass_qg.tf().b(RectangleEnum_sk.ROUNDED_RECTANGLE).tl().tj().tm();
+                this.qA = a(RectangleEnum_sk.MSDF, ld());
+                this.qB = a(RectangleEnum_sk.MSDF, lc());
+                this.qZ = a(RectangleEnum_sk.ROUNDED_RECTANGLE, null);
+                this.ra = a(RectangleEnum_sk.OUTLINE_ROUNDED_RECTANGLE, null);
+                this.qC = a(RectangleEnum_sk.ROUNDED_RECTANGLE, null);
                 if (this.qy.value()) {
                     this.z(eb.ingameGUI.getUpdateCounter());
                 }
@@ -138,7 +155,7 @@ public class CustomMinecraftModule extends Module {
 
                 this.qz = false;
             }
-        } else if (event.getDH() == GuiIngameRenderGameOverlayEvent4.PreType.POST && this.kT()) {
+        } else if (event.getDH() == PreType.POST && this.kT()) {
             this.kS();
         }
     }
@@ -195,55 +212,52 @@ public class CustomMinecraftModule extends Module {
 
     private void z(int updateCounter) {
         GuiNewChat chatGui = eb.ingameGUI.getChatGUI();
-        float fontSize = 9.0F;
-        MoonClass_un font = MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.INTER_MEDIUM);
-        ScaledResolution scaledResolution = MoonClass_acv.getAaf();
-        if (eb.gameSettings.chatVisibility != EntityPlayer.EnumChatVisibility.HIDDEN) {
-            int lineCount = chatGui.getLineCount();
+        MoonClass_un bodyFont = ld();
+        float lineHeight = bodyFont.M(8.0F);
+        ScaledResolution resolution = MoonClass_acv.getAaf();
+        if (eb.gameSettings.chatVisibility != EnumChatVisibility.HIDDEN) {
+            int maxLines = chatGui.getLineCount();
             boolean chatOpen = false;
             int visibleLines = 0;
             int totalLines = chatGui.getDrawnChatLines().size();
-            float chatOpacity = eb.gameSettings.chatOpacity * 0.9F + 0.1F;
+            float opacity = eb.gameSettings.chatOpacity * 0.9F + 0.1F;
             int chatWidth = MathHelper.ceiling_float_int(chatGui.getChatWidth());
             if (totalLines > 0) {
                 if (chatGui.getChatOpen()) {
                     chatOpen = true;
                 }
 
-                for (int i = 0; i + chatGui.getScrollPos() < chatGui.getDrawnChatLines().size() && i < lineCount; i++) {
-                    ChatLine chatLine = chatGui.getDrawnChatLines().get(i + chatGui.getScrollPos());
+                for (int lineIndex = 0; lineIndex + chatGui.getScrollPos() < chatGui.getDrawnChatLines().size() && lineIndex < maxLines; lineIndex++) {
+                    ChatLine chatLine = chatGui.getDrawnChatLines().get(lineIndex + chatGui.getScrollPos());
                     if (chatLine != null) {
                         int age = updateCounter - chatLine.getUpdatedCounter();
                         if (age < 200 || chatOpen) {
-                            double fadeFactor = age / 200.0;
-                            fadeFactor = 1.0 - fadeFactor;
-                            fadeFactor *= 10.0;
-                            fadeFactor = MathHelper.func_181160_c(fadeFactor, 0.0, 1.0);
-                            fadeFactor *= fadeFactor;
-                            int alpha = (int)(255.0 * fadeFactor);
+                            double fade = age / 200.0;
+                            fade = 1.0 - fade;
+                            fade *= 10.0;
+                            fade = MathHelper.func_181160_c(fade, 0.0, 1.0);
+                            fade *= fade;
+                            int alpha = (int) (255.0 * fade);
                             if (chatOpen) {
                                 alpha = 255;
                             }
 
-                            alpha = (int)(alpha * chatOpacity);
+                            alpha = (int) (alpha * opacity);
                             visibleLines++;
                             if (alpha > 3) {
-                                byte baseX = 0;
-                                float lineYOffset = -i * font.M(fontSize);
                                 String formattedText = chatLine.getChatComponent().getFormattedText();
-                                float drawY = scaledResolution.getScaledHeight() + (lineYOffset - 8.0F - 27.0F);
-                                font.b(this.qA, formattedText, fontSize, baseX + 5, drawY, -1);
+                                float centerY = a(resolution, lineHeight, lineIndex) + lineHeight / 2.0F;
+                                bodyFont.a(this.qA, formattedText, 8.0F, 7.0F, MoonClass_aah.a(bodyFont, 8.0F, centerY), -1, true);
                             }
                         }
                     }
                 }
 
                 if (visibleLines > 0) {
-                    float boxHeight = visibleLines * font.M(fontSize) + 5.0F;
-                    float boxY = scaledResolution.getScaledHeight() - 27 - boxHeight + 4.5F;
-                    float boxX = 2.0F;
-                    this.qB.a(MoonClass_sjImpl_sq.a(boxX, boxY, chatWidth + 3, boxHeight, 4.0F, Integer.MIN_VALUE));
-                    this.qC.a(MoonClass_sjImpl_sq.a(boxX, boxY, chatWidth + 3, boxHeight, 4.0F, Color.BLACK.getRGB()));
+                    float boxY = a(resolution, lineHeight, visibleLines - 1) - 3.0F;
+                    float boxHeight = visibleLines * lineHeight + 6.0F;
+                    float boxWidth = chatWidth + 10.0F;
+                    this.a(2.0F, boxY, boxWidth, boxHeight);
                 }
             }
 
@@ -252,85 +266,132 @@ public class CustomMinecraftModule extends Module {
     }
 
     private void a(ScoreObjective objective) {
-        float fontSize = 9.0F;
-        float rightPadding = 6.0F;
-        MoonClass_un font = MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.INTER_MEDIUM);
-        ScaledResolution scaledResolution = MoonClass_acv.getAaf();
+        MoonClass_un bodyFont = ld();
+        MoonClass_un titleFont = lc();
+        ScaledResolution resolution = MoonClass_acv.getAaf();
         Scoreboard scoreboard = objective.getScoreboard();
         Collection<Score> scores = scoreboard.getSortedScores(objective);
-        ArrayList<Score> filteredScores = Lists.newArrayList(
-            scores.stream().filter(scoreEntry -> scoreEntry.getPlayerName() != null && !scoreEntry.getPlayerName().startsWith("#")).collect(Collectors.toList())
+        ArrayList<Score> filtered = Lists.newArrayList(
+            scores.stream().filter(score -> score.getPlayerName() != null && !score.getPlayerName().startsWith("#")).collect(Collectors.toList())
         );
-        if (filteredScores.size() > 15) {
-            scores = Lists.newArrayList(Iterables.skip(filteredScores, scores.size() - 15));
+        if (filtered.size() > 15) {
+            scores = Lists.newArrayList(Iterables.skip(filtered, scores.size() - 15));
         } else {
-            scores = filteredScores;
+            scores = filtered;
         }
 
-        float maxWidth = font.a(objective.getDisplayName(), fontSize);
-
-        for (Score widthScore : scores) {
-            ScorePlayerTeam widthTeam = scoreboard.getPlayersTeam(widthScore.getPlayerName());
-            String lineText = ScorePlayerTeam.formatPlayerName(widthTeam, widthScore.getPlayerName()) + ": " + EnumChatFormatting.RED + widthScore.getScorePoints();
-            maxWidth = Math.max(maxWidth, font.a(lineText, fontSize));
-        }
-
-        float lineHeight = font.M(fontSize);
-        int totalHeight = (int)Math.ceil(scores.size() * lineHeight);
-        int baseY = (int)Math.ceil(scaledResolution.getScaledHeight() / 2.0F + totalHeight / 3.0F + 100.0F);
-        byte edgeMargin = 3;
-        int leftX = (int)Math.ceil(scaledResolution.getScaledWidth() - maxWidth - edgeMargin - rightPadding);
-        int rowIndex = 0;
+        boolean showNumbers = !this.camera.cT() || !this.camera.getQc().value();
+        String title = this.ap(objective.getDisplayName());
+        List<String> names = new ArrayList<>();
+        List<String> points = new ArrayList<>();
+        float contentWidth = titleFont.a(title, 8.5F);
 
         for (Score score : scores) {
-            rowIndex++;
             ScorePlayerTeam team = scoreboard.getPlayersTeam(score.getPlayerName());
-            String playerName = ScorePlayerTeam.formatPlayerName(team, score.getPlayerName());
-            String scorePoints = "" + EnumChatFormatting.RED + score.getScorePoints();
-            int rowY = (int)Math.ceil(baseY - rowIndex * lineHeight);
-            int rightX = (int)Math.ceil(scaledResolution.getScaledWidth() - edgeMargin + 2 - rightPadding);
-            if (this.qv.value() && playerName.replaceAll("§[0-9]", "").replaceAll("§[a-z]", "").replaceAll("[^\\x00-\\x7F]+", "").equals(this.qw.value())) {
-                playerName = "§9§lmoonclient.xyz";
-            }
+            String formattedName = this.ap(ScorePlayerTeam.formatPlayerName(team, score.getPlayerName()));
+            String formattedScore = "" + EnumChatFormatting.RED + score.getScorePoints();
+            names.add(formattedName);
+            points.add(formattedScore);
+            String combined = showNumbers ? formattedName + ": " + formattedScore : formattedName;
+            contentWidth = Math.max(contentWidth, bodyFont.a(combined, 8.0F));
+        }
 
-            font.a(this.qA, playerName, fontSize, leftX, rowY, -1, true);
-            if (!this.camera.cT() || !this.camera.getQc().value()) {
-                font.a(this.qA, scorePoints, fontSize, rightX - font.a(scorePoints, fontSize), rowY, -1, true);
-            }
+        int rowCount = names.size();
+        float rowsHeight = rowCount * 10.0F;
+        float panelWidth = Math.max(contentWidth + 12.0F, 100.0F);
+        float panelHeight = 20.0F + rowsHeight;
+        float bottomY = (float) Math.ceil(resolution.getScaledHeight() / 2.0F + rowsHeight / 3.0F + 100.0F);
+        float panelX = resolution.getScaledWidth() - 4.0F - panelWidth;
+        float panelY = bottomY + 3.0F - panelHeight;
+        float leftX = panelX + 6.0F;
+        float rightX = panelX + panelWidth - 6.0F;
+        float titleCenterY = panelY + 3.0F + 6.0F;
+        titleFont.a(this.qB, title, 8.5F, panelX + panelWidth / 2.0F - titleFont.a(title, 8.5F) / 2.0F, MoonClass_aah.a(titleFont, 8.5F, titleCenterY), -1, true);
 
-            if (rowIndex == scores.size()) {
-                String title = objective.getDisplayName();
-                if (this.qv.value() && title.replaceAll("§[0-9]", "").replaceAll("§[a-z]", "").replaceAll("[^\\x00-\\x7F]+", "").equals(this.qw.value())) {
-                    title = "§9§lmoonclient.xyz";
-                }
-
-                font.a(this.qA, title, fontSize, leftX + maxWidth / 2.0F - font.a(title, fontSize) / 2.0F, rowY - lineHeight, -1, true);
+        for (int index = 0; index < rowCount; index++) {
+            float rowCenterY = bottomY - index * 10.0F - 5.0F;
+            float rowY = MoonClass_aah.a(bodyFont, 8.0F, rowCenterY);
+            bodyFont.a(this.qA, names.get(index), 8.0F, leftX, rowY, -1, true);
+            if (showNumbers) {
+                String scoreText = points.get(index);
+                bodyFont.a(this.qA, scoreText, 8.0F, rightX - bodyFont.a(scoreText, 8.0F), rowY, -1, true);
             }
         }
 
-        float boxPadding = 3.0F;
-        this.qH = leftX - boxPadding;
-        this.qI = baseY - rowIndex * lineHeight - lineHeight - boxPadding;
-        float boxWidth = scaledResolution.getScaledWidth() - edgeMargin + 2 - this.qH - rightPadding + boxPadding;
-        float boxHeight = (scores.size() + 1) * lineHeight + boxPadding * 2.0F;
-        this.qB.a(MoonClass_sjImpl_sq.a(this.qH, this.qI, boxWidth, boxHeight, 4.0F, Integer.MIN_VALUE));
-        this.qC.a(MoonClass_sjImpl_sq.a(this.qH, this.qI, boxWidth, boxHeight, 4.0F, Color.BLACK.getRGB()));
+        this.qH = panelX;
+        this.qI = panelY;
+        this.a(panelX, panelY, panelWidth, panelHeight);
+    }
+
+    private void a(float x, float y, float width, float height) {
+        this.qZ.a(MoonClass_sjImpl_sq.a(x, y, width, height, 6.0F, -870704614));
+        this.ra.a(MoonClass_sjImpl_so.a(x - 0.5F, y - 0.5F, width + 1.0F, height + 1.0F, 6.0F, 0.25F, -12763843));
+        this.qC.a(MoonClass_sjImpl_sq.a(x, y, width, height, 6.0F, -16777216));
+    }
+
+    private String ap(String text) {
+        return this.qv.value() && text.replaceAll("§[0-9]", "").replaceAll("§[a-z]", "").replaceAll("[^\\x00-\\x7F]+", "").equals(this.qw.value())
+            ? "§9§lmoonclient.xyz"
+            : text;
+    }
+
+    private static float a(ScaledResolution resolution, float lineHeight, int lineIndex) {
+        return resolution.getScaledHeight() - 35 - 4 - lineIndex * lineHeight;
     }
 
     private void kS() {
         GlStateManager.enableBlend();
-        this.qB.render();
+        this.qZ.render();
         this.qA.render();
+        this.qB.render();
+        this.ra.render();
         GlStateManager.disableBlend();
     }
 
     private boolean kT() {
-        return this.qA != null && this.qB != null;
+        for (MoonClass_qg batch : this.lb()) {
+            if (batch == null) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private MoonClass_qg[] lb() {
+        return new MoonClass_qg[]{this.qA, this.qB, this.qZ, this.ra, this.qC};
+    }
+
+    private static MoonClass_qg a(RectangleEnum_sk type, MoonClass_un font) {
+        MoonClass_qh builder = MoonClass_qg.tf().b(type).tl().tj();
+        if (font != null) {
+            builder.b(font);
+        }
+
+        return builder.tm();
+    }
+
+    private static MoonClass_un lc() {
+        return MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.INTER_SEMI_BOLD);
+    }
+
+    private static MoonClass_un ld() {
+        return MoonClass_ah.aJ().aP().a(RobotoMediumEnum_uq.INTER_MEDIUM);
     }
 
     private void kU() {
         if (eb.ingameGUI != null) {
             eb.ingameGUI.getChatGUI().refreshChat();
         }
+    }
+
+    @Generated
+    public MoonClass_qg ln() {
+        return this.qZ;
+    }
+
+    @Generated
+    public MoonClass_qg lo() {
+        return this.ra;
     }
 }

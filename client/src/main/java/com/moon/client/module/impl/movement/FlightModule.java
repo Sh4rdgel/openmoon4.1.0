@@ -97,8 +97,17 @@ public class FlightModule extends Module {
         .a("Timer duration", 500, 100, 1500, 50)
         .k(() -> this.iK.value() == FlightModule.VanillaType.OLD_WATCHDOG && this.iW.value())
         .yY();
+    public final MoonClass_yk_yp ja = MoonClass_yk_yp.bj("watchdog-silent-timer")
+        .b("Silent timer", true)
+        .e(() -> this.iK.value() == FlightModule.VanillaType.OLD_WATCHDOG && this.iW.value())
+        .yK();
     @Getter
     public final MoonClass_yk_yp iZ = MoonClass_yk_yp.bj("view-bobbing").b("View bobbing", false).yK();
+
+    @Generated
+    public MoonClass_yk_yp hc() {
+        return this.ja;
+    }
 
     public FlightModule(String name, String displayName, String description, CombatEnum_gk category) {
         super(name, displayName, description, category);

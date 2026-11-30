@@ -1,0 +1,27 @@
+path("")
+data([
+    position {
+        size = 2,
+        dataType = FLOAT
+    },
+    local {
+        size = 2,
+        dataType = FLOAT
+    },
+    bounds {
+        size = 4,
+        dataType = FLOAT
+    },
+    atlasCoord {
+        size = 2,
+        dataType = FLOAT
+    },
+    glyph {
+        size = 4,
+        dataType = FLOAT
+    },
+    color {
+        size = 4,
+        dataType = FLOAT
+    },
+])
