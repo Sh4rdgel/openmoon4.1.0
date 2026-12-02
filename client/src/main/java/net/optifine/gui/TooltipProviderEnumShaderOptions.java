@@ -11,7 +11,7 @@ public class TooltipProviderEnumShaderOptions implements TooltipProvider {
     @Override
     public Rectangle getTooltipBounds(GuiScreen var1, int var2, int var3) {
         int var4 = var1.width - 450;
-        byte var5 = 35;
+        int var5 = 35;
         if (var4 < 10) {
             var4 = 10;
         }

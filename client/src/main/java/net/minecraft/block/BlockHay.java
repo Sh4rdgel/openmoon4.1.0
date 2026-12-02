@@ -34,7 +34,7 @@ public class BlockHay extends BlockRotatedPillar {
 
     @Override
     public int getMetaFromState(IBlockState state) {
-        byte i = 0;
+        int i = 0;
         EnumFacing.Axis enumfacing$axis = state.getValue(AXIS);
         if (enumfacing$axis == EnumFacing.Axis.X) {
             i |= 4;

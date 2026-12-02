@@ -373,7 +373,7 @@ public class Minecraft implements IPlayerUsage, IThreadListener {
     }
 
     public static int getGLMaximumTextureSize() {
-        for (short i = 16384; i > 0; i >>= 1) {
+        for (int i = 16384; i > 0; i >>= 1) {
             GL11.glTexImage2D(32868, 0, 6408, i, i, 0, 6408, 5121, (ByteBuffer)null);
             int j = GL11.glGetTexLevelParameteri(32868, 0, 4096);
             if (j != 0) {

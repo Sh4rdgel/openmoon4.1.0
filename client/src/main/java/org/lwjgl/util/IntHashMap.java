@@ -347,7 +347,7 @@ abstract class IntHashMap<K, V> {
 
         @Override
         public int hashCode() {
-            byte result = 0;
+            int result = 0;
 
             for (int i = IntHashMap.this.aTA() - 1; i >= 0; i--) {
                 Object key = IntHashMap.this.cM(i, 0);

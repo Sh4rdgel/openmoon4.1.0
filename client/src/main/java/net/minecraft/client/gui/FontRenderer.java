@@ -352,7 +352,7 @@ public class FontRenderer implements IResourceManagerReloadListener {
         for (int i = 0; i < text.length(); i++) {
             char c0 = text.charAt(i);
             if (c0 == 167 && i + 1 < text.length()) {
-                byte formatIndex = ahO[text.charAt(i + 1)];
+                int formatIndex = ahO[text.charAt(i + 1)];
                 if (formatIndex < 16) {
                     this.randomStyle = false;
                     this.boldStyle = false;

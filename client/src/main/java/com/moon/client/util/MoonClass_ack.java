@@ -175,14 +175,14 @@ public class MoonClass_ack {
 
     public int aS(int armorType) {
         double bestScore = Double.NaN;
-        byte bestSlot = -1;
+        int bestSlot = -1;
 
         for (Slot slot : this.DX()) {
             ItemStack stack = slot.getStack();
             if (stack != null && stack.getItem() instanceof ItemArmor armor && armor.armorType == armorType) {
                 double score = this.e(stack);
                 if (Double.isNaN(bestScore) || !(score <= bestScore) || score == bestScore && slot.slotNumber == armorType + 5) {
-                    bestSlot = (byte)(slot.slotNumber != armorType + 5 ? slot.slotNumber : -1);
+                    bestSlot = slot.slotNumber != armorType + 5 ? slot.slotNumber : -1;
                     bestScore = score;
                 }
             }

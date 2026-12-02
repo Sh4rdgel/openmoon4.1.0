@@ -474,7 +474,7 @@ public final class FastIntMap<K, V> implements Map<K, V> {
         Object[] array = this.bAv;
         int result = 0;
         int i = 0;
-        byte valueIndex = 1;
+        int valueIndex = 1;
 
         for (int count = this.bAw; i < count; valueIndex += 2) {
             Object value = array[valueIndex];

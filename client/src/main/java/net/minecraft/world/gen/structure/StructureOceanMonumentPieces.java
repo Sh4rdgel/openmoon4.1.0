@@ -247,7 +247,7 @@ public class StructureOceanMonumentPieces {
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 6, 4, 5, 6, 4, 5, field_175826_b, field_175826_b, false);
             StructureOceanMonumentPieces.RoomDefinition structureoceanmonumentpieces$roomdefinition1 = this.field_175830_k;
 
-            for (byte y = 1; y <= 5; y += 4) {
+            for (int y = 1; y <= 5; y += 4) {
                 byte z = 0;
                 if (structureoceanmonumentpieces$roomdefinition1.field_175966_c[EnumFacing.SOUTH.getIndex()]) {
                     this.fillWithBlocks(worldIn, structureBoundingBoxIn, 2, y, z, 2, y + 2, z, field_175826_b, field_175826_b, false);
@@ -836,11 +836,11 @@ public class StructureOceanMonumentPieces {
                 int i = p_175840_1_ ? p_175840_2_ + 19 : p_175840_2_ + 5;
                 int j1 = p_175840_1_ ? p_175840_2_ + 5 : p_175840_2_ + 19;
 
-                for (byte z1 = 20; z1 >= 5; z1 -= 3) {
+                for (int z1 = 20; z1 >= 5; z1 -= 3) {
                     this.setBlockState(worldIn, field_175824_d, i, 5, z1, p_175840_5_);
                 }
 
-                for (byte z2 = 19; z2 >= 7; z2 -= 3) {
+                for (int z2 = 19; z2 >= 7; z2 -= 3) {
                     this.setBlockState(worldIn, field_175824_d, j1, 5, z2, p_175840_5_);
                 }
 
@@ -980,7 +980,7 @@ public class StructureOceanMonumentPieces {
                     this.fillWithBlocks(worldIn, p_175835_3_, i, i + 1, 21, i, i + 1, 57 - i, field_175826_b, field_175826_b, false);
                 }
 
-                for (byte zLeft = 23; zLeft < 53; zLeft += 3) {
+                for (int zLeft = 23; zLeft < 53; zLeft += 3) {
                     this.setBlockState(worldIn, field_175824_d, 5, 5, zLeft, p_175835_3_);
                 }
 
@@ -1003,7 +1003,7 @@ public class StructureOceanMonumentPieces {
                     this.fillWithBlocks(worldIn, p_175835_3_, 57 - l, l + 1, 21, 57 - l, l + 1, 57 - l, field_175826_b, field_175826_b, false);
                 }
 
-                for (byte zRight = 23; zRight < 53; zRight += 3) {
+                for (int zRight = 23; zRight < 53; zRight += 3) {
                     this.setBlockState(worldIn, field_175824_d, 52, 5, zRight, p_175835_3_);
                 }
 
@@ -1032,7 +1032,7 @@ public class StructureOceanMonumentPieces {
                     this.fillWithBlocks(worldIn, p_175842_3_, i + 7, i + 5, 21, i + 7, i + 5, 54, field_175826_b, field_175826_b, false);
                 }
 
-                for (byte zLeft = 21; zLeft <= 45; zLeft += 3) {
+                for (int zLeft = 21; zLeft <= 45; zLeft += 3) {
                     this.setBlockState(worldIn, field_175824_d, 12, 9, zLeft, p_175842_3_);
                 }
             }
@@ -1046,7 +1046,7 @@ public class StructureOceanMonumentPieces {
                     this.fillWithBlocks(worldIn, p_175842_3_, 50 - k, k + 5, 21, 50 - k, k + 5, 54, field_175826_b, field_175826_b, false);
                 }
 
-                for (byte zRight = 21; zRight <= 45; zRight += 3) {
+                for (int zRight = 21; zRight <= 45; zRight += 3) {
                     this.setBlockState(worldIn, field_175824_d, 45, 9, zRight, p_175842_3_);
                 }
             }
@@ -1055,7 +1055,7 @@ public class StructureOceanMonumentPieces {
                 this.fillWithBlocks(worldIn, p_175842_3_, 14, 0, 44, 43, 0, 50, field_175828_a, field_175828_a, false);
                 this.func_181655_a(worldIn, p_175842_3_, 14, 1, 44, 43, 10, 50, false);
 
-                for (byte xBack = 12; xBack <= 45; xBack += 3) {
+                for (int xBack = 12; xBack <= 45; xBack += 3) {
                     this.setBlockState(worldIn, field_175824_d, xBack, 9, 45, p_175842_3_);
                     this.setBlockState(worldIn, field_175824_d, xBack, 9, 52, p_175842_3_);
                     if (xBack == 12 || xBack == 18 || xBack == 24 || xBack == 33 || xBack == 39 || xBack == 45) {
@@ -1092,7 +1092,7 @@ public class StructureOceanMonumentPieces {
                     this.fillWithBlocks(worldIn, p_175838_3_, i + 14, i + 9, 21, i + 14, i + 9, 43 - i, field_175826_b, field_175826_b, false);
                 }
 
-                for (byte zLeft = 23; zLeft <= 39; zLeft += 3) {
+                for (int zLeft = 23; zLeft <= 39; zLeft += 3) {
                     this.setBlockState(worldIn, field_175824_d, 19, 13, zLeft, p_175838_3_);
                 }
             }
@@ -1107,7 +1107,7 @@ public class StructureOceanMonumentPieces {
                     this.fillWithBlocks(worldIn, p_175838_3_, 43 - k, k + 9, 21, 43 - k, k + 9, 43 - k, field_175826_b, field_175826_b, false);
                 }
 
-                for (byte zRight = 23; zRight <= 39; zRight += 3) {
+                for (int zRight = 23; zRight <= 39; zRight += 3) {
                     this.setBlockState(worldIn, field_175824_d, 38, 13, zRight, p_175838_3_);
                 }
             }
@@ -1121,7 +1121,7 @@ public class StructureOceanMonumentPieces {
                     this.fillWithBlocks(worldIn, p_175838_3_, 15 + i1, i1 + 9, 43 - i1, 42 - i1, i1 + 9, 43 - i1, field_175826_b, field_175826_b, false);
                 }
 
-                for (byte xCenter = 21; xCenter <= 36; xCenter += 3) {
+                for (int xCenter = 21; xCenter <= 36; xCenter += 3) {
                     this.setBlockState(worldIn, field_175824_d, xCenter, 13, 38, p_175838_3_);
                 }
             }
@@ -1152,7 +1152,7 @@ public class StructureOceanMonumentPieces {
                     iblockstate = field_175828_a;
                 }
 
-                for (byte y = 0; y <= 15; y += 15) {
+                for (int y = 0; y <= 15; y += 15) {
                     this.fillWithBlocks(worldIn, structureBoundingBoxIn, y, j, 0, y, j, 1, iblockstate, iblockstate, false);
                     this.fillWithBlocks(worldIn, structureBoundingBoxIn, y, j, 6, y, j, 9, iblockstate, iblockstate, false);
                     this.fillWithBlocks(worldIn, structureBoundingBoxIn, y, j, 14, y, j, 15, iblockstate, iblockstate, false);
@@ -1167,8 +1167,8 @@ public class StructureOceanMonumentPieces {
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 6, 3, 6, 9, 6, 9, field_175827_c, field_175827_c, false);
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 7, 4, 7, 8, 5, 8, Blocks.gold_block.getDefaultState(), Blocks.gold_block.getDefaultState(), false);
 
-            for (byte x = 3; x <= 6; x += 3) {
-                for (byte xLamp = 6; xLamp <= 9; xLamp += 3) {
+            for (int x = 3; x <= 6; x += 3) {
+                for (int xLamp = 6; xLamp <= 9; xLamp += 3) {
                     this.setBlockState(worldIn, field_175825_e, xLamp, x, 6, structureBoundingBoxIn);
                     this.setBlockState(worldIn, field_175825_e, xLamp, x, 9, structureBoundingBoxIn);
                 }
@@ -1232,7 +1232,7 @@ public class StructureOceanMonumentPieces {
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 1, 0, 0, 12, 0, 0, field_175826_b, field_175826_b, false);
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 1, 0, 13, 12, 0, 13, field_175826_b, field_175826_b, false);
 
-            for (byte yTop = 2; yTop <= 11; yTop += 3) {
+            for (int yTop = 2; yTop <= 11; yTop += 3) {
                 this.setBlockState(worldIn, field_175825_e, 0, 0, yTop, structureBoundingBoxIn);
                 this.setBlockState(worldIn, field_175825_e, 13, 0, yTop, structureBoundingBoxIn);
                 this.setBlockState(worldIn, field_175825_e, yTop, 0, 0, structureBoundingBoxIn);
@@ -1251,7 +1251,7 @@ public class StructureOceanMonumentPieces {
             byte z = 3;
 
             for (int j = 0; j < 2; j++) {
-                for (byte y = 2; y <= 8; y += 3) {
+                for (int y = 2; y <= 8; y += 3) {
                     this.fillWithBlocks(worldIn, structureBoundingBoxIn, z, 0, y, z, 2, y, field_175826_b, field_175826_b, false);
                 }
 
@@ -1718,7 +1718,7 @@ public class StructureOceanMonumentPieces {
                 this.fillWithBlocks(worldIn, structureBoundingBoxIn, 8, 0, 10, 8, 0, 12, field_175827_c, field_175827_c, false);
                 this.fillWithBlocks(worldIn, structureBoundingBoxIn, 14, 0, 10, 14, 0, 12, field_175827_c, field_175827_c, false);
 
-                for (byte x = 18; x >= 7; x -= 3) {
+                for (int x = 18; x >= 7; x -= 3) {
                     this.setBlockState(worldIn, field_175825_e, 6, 3, x, structureBoundingBoxIn);
                     this.setBlockState(worldIn, field_175825_e, 16, 3, x, structureBoundingBoxIn);
                 }

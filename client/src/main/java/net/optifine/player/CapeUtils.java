@@ -39,8 +39,8 @@ public class CapeUtils {
     }
 
     public static BufferedImage parseCape(BufferedImage var0) {
-        byte var1 = 64;
-        byte var2 = 32;
+        int var1 = 64;
+        int var2 = 32;
         int var3 = var0.getWidth();
 
         for (int var4 = var0.getHeight(); var1 < var3 || var2 < var4; var2 *= 2) {

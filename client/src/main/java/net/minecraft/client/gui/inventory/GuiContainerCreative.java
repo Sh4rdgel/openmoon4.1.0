@@ -571,10 +571,10 @@ public class GuiContainerCreative extends InventoryEffectRenderer {
         boolean flag1 = p_147051_1_.isTabInFirstRow();
         int i = p_147051_1_.getTabColumn();
         int j = i * 28;
-        byte textureV = 0;
+        int textureV = 0;
         int k = this.guiLeft + 28 * i;
         int i1 = this.guiTop;
-        byte tabHeight = 32;
+        int tabHeight = 32;
         if (flag) {
             textureV += 32;
         }

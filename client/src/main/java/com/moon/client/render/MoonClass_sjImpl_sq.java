@@ -40,7 +40,7 @@ public class MoonClass_sjImpl_sq implements MoonClass_sj {
         float maxX = (rectX + rectWidth) / viewportWidth;
         float minY = rectY / viewportHeight;
         float maxY = (rectY + rectHeight) / viewportHeight;
-        byte cornerMask = 0;
+        int cornerMask = 0;
         if (!this.Fn) {
             cornerMask |= 1;
         }

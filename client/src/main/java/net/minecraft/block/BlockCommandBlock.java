@@ -106,7 +106,7 @@ public class BlockCommandBlock extends BlockContainer {
 
     @Override
     public int getMetaFromState(IBlockState state) {
-        byte i = 0;
+        int i = 0;
         if (state.getValue(TRIGGERED)) {
             i |= 1;
         }

@@ -368,7 +368,7 @@ public class ComponentScatteredFeaturePieces {
                 false
             );
 
-            for (byte pillarZ = 5; pillarZ <= 17; pillarZ += 2) {
+            for (int pillarZ = 5; pillarZ <= 17; pillarZ += 2) {
                 this.setBlockState(worldIn, Blocks.sandstone.getStateFromMeta(BlockSandStone.EnumType.SMOOTH.getMetadata()), 4, 1, pillarZ, structureBoundingBoxIn);
                 this.setBlockState(worldIn, Blocks.sandstone.getStateFromMeta(BlockSandStone.EnumType.CHISELED.getMetadata()), 4, 2, pillarZ, structureBoundingBoxIn);
                 this.setBlockState(
@@ -694,7 +694,7 @@ public class ComponentScatteredFeaturePieces {
             this.setBlockState(worldIn, Blocks.air.getDefaultState(), 1, 5, 9, structureBoundingBoxIn);
             this.setBlockState(worldIn, Blocks.air.getDefaultState(), 10, 5, 9, structureBoundingBoxIn);
 
-            for (byte edgeZ = 0; edgeZ <= 14; edgeZ += 14) {
+            for (int edgeZ = 0; edgeZ <= 14; edgeZ += 14) {
                 this.fillWithRandomizedBlocks(worldIn, structureBoundingBoxIn, 2, 4, edgeZ, 2, 5, edgeZ, false, randomIn, junglePyramidsRandomScatteredStones);
                 this.fillWithRandomizedBlocks(worldIn, structureBoundingBoxIn, 4, 4, edgeZ, 4, 5, edgeZ, false, randomIn, junglePyramidsRandomScatteredStones);
                 this.fillWithRandomizedBlocks(worldIn, structureBoundingBoxIn, 7, 4, edgeZ, 7, 5, edgeZ, false, randomIn, junglePyramidsRandomScatteredStones);
@@ -703,8 +703,8 @@ public class ComponentScatteredFeaturePieces {
 
             this.fillWithRandomizedBlocks(worldIn, structureBoundingBoxIn, 5, 6, 0, 6, 6, 0, false, randomIn, junglePyramidsRandomScatteredStones);
 
-            for (byte pillarZ = 0; pillarZ <= 11; pillarZ += 11) {
-                for (byte windowZ = 2; windowZ <= 12; windowZ += 2) {
+            for (int pillarZ = 0; pillarZ <= 11; pillarZ += 11) {
+                for (int windowZ = 2; windowZ <= 12; windowZ += 2) {
                     this.fillWithRandomizedBlocks(worldIn, structureBoundingBoxIn, pillarZ, 4, windowZ, pillarZ, 5, windowZ, false, randomIn, junglePyramidsRandomScatteredStones);
                 }
 
@@ -752,11 +752,11 @@ public class ComponentScatteredFeaturePieces {
             this.fillWithAir(worldIn, structureBoundingBoxIn, 1, -3, 1, 3, -1, 13);
             this.fillWithAir(worldIn, structureBoundingBoxIn, 1, -3, 1, 9, -1, 5);
 
-            for (byte pillarZ = 1; pillarZ <= 13; pillarZ += 2) {
+            for (int pillarZ = 1; pillarZ <= 13; pillarZ += 2) {
                 this.fillWithRandomizedBlocks(worldIn, structureBoundingBoxIn, 1, -3, pillarZ, 1, -2, pillarZ, false, randomIn, junglePyramidsRandomScatteredStones);
             }
 
-            for (byte beamZ = 2; beamZ <= 12; beamZ += 2) {
+            for (int beamZ = 2; beamZ <= 12; beamZ += 2) {
                 this.fillWithRandomizedBlocks(worldIn, structureBoundingBoxIn, 1, -1, beamZ, 3, -1, beamZ, false, randomIn, junglePyramidsRandomScatteredStones);
             }
 
@@ -1090,8 +1090,8 @@ public class ComponentScatteredFeaturePieces {
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 6, 4, 2, 6, 4, 7, Blocks.spruce_stairs.getStateFromMeta(j), Blocks.spruce_stairs.getStateFromMeta(j), false);
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 0, 4, 8, 6, 4, 8, Blocks.spruce_stairs.getStateFromMeta(l), Blocks.spruce_stairs.getStateFromMeta(l), false);
 
-            for (byte edgeZ = 2; edgeZ <= 7; edgeZ += 5) {
-                for (byte windowZ = 1; windowZ <= 5; windowZ += 4) {
+            for (int edgeZ = 2; edgeZ <= 7; edgeZ += 5) {
+                for (int windowZ = 1; windowZ <= 5; windowZ += 4) {
                     this.replaceAirAndLiquidDownwards(worldIn, Blocks.log.getDefaultState(), windowZ, -1, edgeZ, structureBoundingBoxIn);
                 }
             }

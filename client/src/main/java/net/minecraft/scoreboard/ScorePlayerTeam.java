@@ -119,7 +119,7 @@ public class ScorePlayerTeam extends Team {
     }
 
     public int func_98299_i() {
-        byte bitmask = 0;
+        int bitmask = 0;
         if (this.getAllowFriendlyFire()) {
             bitmask |= 1;
         }

@@ -39,9 +39,9 @@ public class BlockFire extends Block {
         if (!World.doesBlockHaveSolidTopSurface(worldIn, pos.down()) && !Blocks.fire.canCatchFire(worldIn, pos.down())) {
             boolean flag = (i + j + k & 1) == 1;
             boolean flag1 = (i / 2 + j / 2 + k / 2 & 1) == 1;
-            byte l = 0;
+            int l = 0;
             if (this.canCatchFire(worldIn, pos.up())) {
-                l = (byte)(flag ? 1 : 2);
+                l = flag ? 1 : 2;
             }
 
             return state.withProperty(NORTH, this.canCatchFire(worldIn, pos.north()))

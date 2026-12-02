@@ -649,7 +649,7 @@ public class GuiIngame extends Gui {
             this.mc.mcProfiler.endStartSection("health");
 
             for (int i6 = MathHelper.ceiling_float_int((f + f1) / 2.0F) - 1; i6 >= 0; i6--) {
-                byte healthIconU = 16;
+                int healthIconU = 16;
                 if (entityplayer.isPotionActive(Potion.poison)) {
                     healthIconU += 36;
                 } else if (entityplayer.isPotionActive(Potion.wither)) {
@@ -713,7 +713,7 @@ public class GuiIngame extends Gui {
 
                 for (int k6 = 0; k6 < 10; k6++) {
                     int i4 = k1;
-                    byte foodIconU = 16;
+                    int foodIconU = 16;
                     byte foodBgOffset = 0;
                     if (entityplayer.isPotionActive(Potion.hunger)) {
                         foodIconU += 36;

@@ -198,7 +198,7 @@ public class MoonFramebuffer {
 
     public void clear() {
         GlStateManager.color(0.0F, 0.0F, 0.0F, 0.0F);
-        short clearMask = 16384;
+        int clearMask = 16384;
         if (this.useDepth) {
             GlStateManager.clearDepth(1.0);
             clearMask |= 256;

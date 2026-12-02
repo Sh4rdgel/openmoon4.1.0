@@ -277,8 +277,8 @@ public abstract class MinecraftServer implements ICommandSender, IPlayerUsage, I
         BlockPos blockpos = worldserver.getSpawnPoint();
         long k1 = getCurrentTimeMillis();
 
-        for (short offsetX = -192; offsetX <= 192 && this.getAllowNether(); offsetX += 16) {
-            for (short offsetZ = -192; offsetZ <= 192 && this.getAllowNether(); offsetZ += 16) {
+        for (int offsetX = -192; offsetX <= 192 && this.getAllowNether(); offsetX += 16) {
+            for (int offsetZ = -192; offsetZ <= 192 && this.getAllowNether(); offsetZ += 16) {
                 long j2 = getCurrentTimeMillis();
                 if (j2 - k1 > 1000L) {
                     this.outputPercentRemaining("Preparing spawn area", i1 * 100 / 625);

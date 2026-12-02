@@ -20,7 +20,7 @@ public class ImageBufferDownload implements IImageBuffer {
         int width = image.getWidth();
         int height = image.getHeight();
 
-        byte scale;
+        int scale;
         for (scale = 1; this.imageWidth < width || this.imageHeight < height; scale *= 2) {
             this.imageWidth *= 2;
             this.imageHeight *= 2;

@@ -255,7 +255,7 @@ public abstract class BlockButton extends Block {
 
     @Override
     public int getMetaFromState(IBlockState state) {
-        byte i = switch ((EnumFacing)state.getValue(FACING)) {
+        int i = switch ((EnumFacing)state.getValue(FACING)) {
             case EAST -> 1;
             case WEST -> 2;
             case SOUTH -> 3;

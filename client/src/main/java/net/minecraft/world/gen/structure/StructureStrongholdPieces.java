@@ -608,7 +608,7 @@ public class StructureStrongholdPieces {
                 }
             }
 
-            for (byte z = 3; z < 12; z += 2) {
+            for (int z = 3; z < 12; z += 2) {
                 this.fillWithBlocks(worldIn, structureBoundingBoxIn, 3, 1, z, 4, 3, z, Blocks.bookshelf.getDefaultState(), Blocks.bookshelf.getDefaultState(), false);
                 this.fillWithBlocks(worldIn, structureBoundingBoxIn, 6, 1, z, 7, 3, z, Blocks.bookshelf.getDefaultState(), Blocks.bookshelf.getDefaultState(), false);
                 this.fillWithBlocks(worldIn, structureBoundingBoxIn, 9, 1, z, 10, 3, z, Blocks.bookshelf.getDefaultState(), Blocks.bookshelf.getDefaultState(), false);
@@ -764,12 +764,12 @@ public class StructureStrongholdPieces {
             this.fillWithRandomizedBlocks(worldIn, structureBoundingBoxIn, 3, 1, 8, 7, 1, 12, false, randomIn, StructureStrongholdPieces.strongholdStones);
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 4, 1, 9, 6, 1, 11, Blocks.flowing_lava.getDefaultState(), Blocks.flowing_lava.getDefaultState(), false);
 
-            for (byte isUnusedFlag = 3; isUnusedFlag < 14; isUnusedFlag += 2) {
+            for (int isUnusedFlag = 3; isUnusedFlag < 14; isUnusedFlag += 2) {
                 this.fillWithBlocks(worldIn, structureBoundingBoxIn, 0, 3, isUnusedFlag, 0, 4, isUnusedFlag, Blocks.iron_bars.getDefaultState(), Blocks.iron_bars.getDefaultState(), false);
                 this.fillWithBlocks(worldIn, structureBoundingBoxIn, 10, 3, isUnusedFlag, 10, 4, isUnusedFlag, Blocks.iron_bars.getDefaultState(), Blocks.iron_bars.getDefaultState(), false);
             }
 
-            for (byte x = 2; x < 9; x += 2) {
+            for (int x = 2; x < 9; x += 2) {
                 this.fillWithBlocks(worldIn, structureBoundingBoxIn, x, 3, 15, x, 4, 15, Blocks.iron_bars.getDefaultState(), Blocks.iron_bars.getDefaultState(), false);
             }
 

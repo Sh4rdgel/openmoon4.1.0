@@ -99,7 +99,7 @@ public class MoonClass_acp {
             this.ZX = new byte[]{0, red, 0, green, 0, blue};
         } else {
             this.ZW = new byte[palette.length / 3];
-            byte paletteOffset = 0;
+            int paletteOffset = 0;
 
             for (int alphaIndex = 0; paletteOffset < palette.length; alphaIndex++) {
                 if (palette[paletteOffset] != red || palette[paletteOffset + 1] != green || palette[paletteOffset + 2] != blue) {
@@ -295,7 +295,7 @@ public class MoonClass_acp {
             byte transR = this.ZX[1];
             byte transG = this.ZX[3];
             byte transB = this.ZX[5];
-            byte i = 1;
+            int i = 1;
 
             for (int len = curLine.length; i < len; i += 3) {
                 byte r = curLine[i];
@@ -309,7 +309,7 @@ public class MoonClass_acp {
                 buffer.put(a).put(b).put(g).put(r);
             }
         } else {
-            byte j = 1;
+            int j = 1;
 
             for (int lineLength = curLine.length; j < lineLength; j += 3) {
                 buffer.put((byte)-1).put(curLine[j + 2]).put(curLine[j + 1]).put(curLine[j]);
@@ -322,7 +322,7 @@ public class MoonClass_acp {
             byte transR = this.ZX[1];
             byte transG = this.ZX[3];
             byte transB = this.ZX[5];
-            byte i = 1;
+            int i = 1;
 
             for (int len = curLine.length; i < len; i += 3) {
                 byte r = curLine[i];
@@ -336,7 +336,7 @@ public class MoonClass_acp {
                 buffer.put(r).put(g).put(b).put(a);
             }
         } else {
-            byte j = 1;
+            int j = 1;
 
             for (int lineLength = curLine.length; j < lineLength; j += 3) {
                 buffer.put(curLine[j]).put(curLine[j + 1]).put(curLine[j + 2]).put((byte)-1);
@@ -349,7 +349,7 @@ public class MoonClass_acp {
             byte transR = this.ZX[1];
             byte transG = this.ZX[3];
             byte transB = this.ZX[5];
-            byte i = 1;
+            int i = 1;
 
             for (int len = curLine.length; i < len; i += 3) {
                 byte r = curLine[i];
@@ -363,7 +363,7 @@ public class MoonClass_acp {
                 buffer.put(b).put(g).put(r).put(a);
             }
         } else {
-            byte j = 1;
+            int j = 1;
 
             for (int lineLength = curLine.length; j < lineLength; j += 3) {
                 buffer.put(curLine[j + 2]).put(curLine[j + 1]).put(curLine[j]).put((byte)-1);
@@ -372,7 +372,7 @@ public class MoonClass_acp {
     }
 
     private void e(ByteBuffer buffer, byte[] curLine) {
-        byte i = 1;
+        int i = 1;
 
         for (int len = curLine.length; i < len; i += 4) {
             buffer.put(curLine[i + 3]).put(curLine[i + 2]).put(curLine[i + 1]).put(curLine[i]);
@@ -380,7 +380,7 @@ public class MoonClass_acp {
     }
 
     private void f(ByteBuffer buffer, byte[] curLine) {
-        byte i = 1;
+        int i = 1;
 
         for (int len = curLine.length; i < len; i += 4) {
             buffer.put(curLine[i + 2]).put(curLine[i + 1]).put(curLine[i]).put(curLine[i + 3]);
@@ -388,7 +388,7 @@ public class MoonClass_acp {
     }
 
     private void g(ByteBuffer buffer, byte[] curLine) {
-        byte i = 1;
+        int i = 1;
 
         for (int len = curLine.length; i < len; i += 4) {
             buffer.put(curLine[i]).put(curLine[i + 1]).put(curLine[i + 2]);
@@ -474,7 +474,7 @@ public class MoonClass_acp {
     }
 
     private void a(byte[] src, byte[] dst) {
-        byte i = 1;
+        int i = 1;
 
         for (int len = dst.length; i < len; i += 2) {
             int packed = src[1 + (i >> 1)] & 255;
@@ -488,7 +488,7 @@ public class MoonClass_acp {
     }
 
     private void b(byte[] src, byte[] dst) {
-        byte i = 1;
+        int i = 1;
 
         for (int len = dst.length; i < len; i += 4) {
             int packed = src[1 + (i >> 2)] & 255;
@@ -506,7 +506,7 @@ public class MoonClass_acp {
     }
 
     private void c(byte[] src, byte[] dst) {
-        byte i = 1;
+        int i = 1;
 
         for (int len = dst.length; i < len; i += 8) {
             int packed = src[1 + (i >> 3)] & 255;

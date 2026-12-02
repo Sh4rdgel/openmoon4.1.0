@@ -611,7 +611,7 @@ public class StructureNetherBridgePieces {
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 2, 11, 2, 10, 12, 10, Blocks.nether_brick.getDefaultState(), Blocks.nether_brick.getDefaultState(), false);
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 5, 8, 0, 7, 8, 0, Blocks.nether_brick_fence.getDefaultState(), Blocks.nether_brick_fence.getDefaultState(), false);
 
-            for (byte battlementOffset = 1; battlementOffset <= 11; battlementOffset += 2) {
+            for (int battlementOffset = 1; battlementOffset <= 11; battlementOffset += 2) {
                 this.fillWithBlocks(
                     worldIn, structureBoundingBoxIn, battlementOffset, 10, 0, battlementOffset, 11, 0, Blocks.nether_brick_fence.getDefaultState(), Blocks.nether_brick_fence.getDefaultState(), false
                 );
@@ -639,7 +639,7 @@ public class StructureNetherBridgePieces {
             this.setBlockState(worldIn, Blocks.nether_brick_fence.getDefaultState(), 0, 13, 0, structureBoundingBoxIn);
             this.setBlockState(worldIn, Blocks.nether_brick_fence.getDefaultState(), 12, 13, 0, structureBoundingBoxIn);
 
-            for (byte windowZ = 3; windowZ <= 9; windowZ += 2) {
+            for (int windowZ = 3; windowZ <= 9; windowZ += 2) {
                 this.fillWithBlocks(
                     worldIn, structureBoundingBoxIn, 1, 7, windowZ, 1, 8, windowZ, Blocks.nether_brick_fence.getDefaultState(), Blocks.nether_brick_fence.getDefaultState(), false
                 );
@@ -809,7 +809,7 @@ public class StructureNetherBridgePieces {
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 5, 9, 0, 7, 12, 1, Blocks.nether_brick.getDefaultState(), Blocks.nether_brick.getDefaultState(), false);
             this.fillWithBlocks(worldIn, structureBoundingBoxIn, 2, 11, 2, 10, 12, 10, Blocks.nether_brick.getDefaultState(), Blocks.nether_brick.getDefaultState(), false);
 
-            for (byte battlementOffset = 1; battlementOffset <= 11; battlementOffset += 2) {
+            for (int battlementOffset = 1; battlementOffset <= 11; battlementOffset += 2) {
                 this.fillWithBlocks(
                     worldIn, structureBoundingBoxIn, battlementOffset, 10, 0, battlementOffset, 11, 0, Blocks.nether_brick_fence.getDefaultState(), Blocks.nether_brick_fence.getDefaultState(), false
                 );
@@ -837,7 +837,7 @@ public class StructureNetherBridgePieces {
             this.setBlockState(worldIn, Blocks.nether_brick_fence.getDefaultState(), 0, 13, 0, structureBoundingBoxIn);
             this.setBlockState(worldIn, Blocks.nether_brick_fence.getDefaultState(), 12, 13, 0, structureBoundingBoxIn);
 
-            for (byte windowZ = 3; windowZ <= 9; windowZ += 2) {
+            for (int windowZ = 3; windowZ <= 9; windowZ += 2) {
                 this.fillWithBlocks(
                     worldIn, structureBoundingBoxIn, 1, 7, windowZ, 1, 8, windowZ, Blocks.nether_brick_fence.getDefaultState(), Blocks.nether_brick_fence.getDefaultState(), false
                 );

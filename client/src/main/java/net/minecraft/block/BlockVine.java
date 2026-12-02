@@ -347,7 +347,7 @@ public class BlockVine extends Block {
 
     @Override
     public int getMetaFromState(IBlockState state) {
-        byte meta = 0;
+        int meta = 0;
         if (state.getValue(SOUTH)) {
             meta |= 1;
         }

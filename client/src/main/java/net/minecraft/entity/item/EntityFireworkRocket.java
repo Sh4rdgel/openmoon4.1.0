@@ -31,7 +31,7 @@ public class EntityFireworkRocket extends Entity {
         this.fireworkAge = 0;
         this.setSize(0.25F, 0.25F);
         this.setPosition(x, y, z);
-        byte flightDuration = 1;
+        int flightDuration = 1;
         if (givenItem != null && givenItem.isOnItemFrame()) {
             this.dataWatcher.updateObject(8, givenItem);
             NBTTagCompound nbttagcompound = givenItem.getTagCompound();

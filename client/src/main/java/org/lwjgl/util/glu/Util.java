@@ -49,7 +49,7 @@ public class Util {
     }
 
     protected static int nearestPower(int value) {
-        byte power = 1;
+        int power = 1;
         if (value == 0) {
             return -1;
         }

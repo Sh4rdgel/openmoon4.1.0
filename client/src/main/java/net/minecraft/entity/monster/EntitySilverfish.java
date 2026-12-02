@@ -214,9 +214,9 @@ public class EntitySilverfish extends EntityMob {
                 Random random = this.silverfish.getRNG();
                 BlockPos blockpos = new BlockPos(this.silverfish);
 
-                for (byte i = 0; i <= 5 && i >= -5; i = (byte)(i <= 0 ? 1 - i : -i)) {
-                    for (byte j = 0; j <= 10 && j >= -10; j = (byte)(j <= 0 ? 1 - j : -j)) {
-                        for (byte k = 0; k <= 10 && k >= -10; k = (byte)(k <= 0 ? 1 - k : -k)) {
+                for (int i = 0; i <= 5 && i >= -5; i = i <= 0 ? 1 - i : -i) {
+                    for (int j = 0; j <= 10 && j >= -10; j = j <= 0 ? 1 - j : -j) {
+                        for (int k = 0; k <= 10 && k >= -10; k = k <= 0 ? 1 - k : -k) {
                             BlockPos blockpos1 = blockpos.add(j, i, k);
                             IBlockState iblockstate = world.getBlockState(blockpos1);
                             if (iblockstate.getBlock() == Blocks.monster_egg) {

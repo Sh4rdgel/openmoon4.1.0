@@ -2,6 +2,7 @@ package com.moon.client.hud;
 
 import com.moon.client.util.MoonClass_adh;
 import java.util.ConcurrentModificationException;
+import java.util.Iterator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityArmorStand;
@@ -29,11 +30,12 @@ public class RunnableImpl_nh implements Runnable {
 
     private void pj() {
         boolean spectator = vi.thePlayer.isSpectator();
-        Object unused = null;
+        Entity entity = null;
+        Iterator<Entity> iterator = vi.theWorld.loadedEntityList.iterator();
 
-        for (Entity entity : vi.theWorld.loadedEntityList) {
+        while (iterator.hasNext()) {
             try {
-                ;
+                entity = iterator.next();
             } catch (NullPointerException | ConcurrentModificationException exception) {
                 break;
             }
@@ -69,16 +71,17 @@ public class RunnableImpl_nh implements Runnable {
 
     private void pk() {
         boolean spectator = vi.thePlayer.isSpectator();
-        Object unused = null;
+        TileEntity tileEntity = null;
+        Iterator<TileEntity> iterator = vi.theWorld.loadedTileEntityList.iterator();
 
-        for (TileEntity tileEntity : vi.theWorld.loadedTileEntityList) {
+        while (iterator.hasNext()) {
             try {
-                ;
+                tileEntity = iterator.next();
             } catch (NullPointerException | ConcurrentModificationException exception) {
                 break;
             }
 
-            if (tileEntity != null && tileEntity != null) {
+            if (tileEntity != null) {
                 if (spectator) {
                     tileEntity.occluded = false;
                 } else if (tileEntity.getDistanceSq(vi.thePlayer.posX, vi.thePlayer.posY, vi.thePlayer.posZ) > 128.0) {

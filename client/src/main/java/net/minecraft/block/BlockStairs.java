@@ -549,7 +549,7 @@ public class BlockStairs extends Block {
 
     @Override
     public int getMetaFromState(IBlockState state) {
-        byte meta = 0;
+        int meta = 0;
         if (state.getValue(HALF) == BlockStairs.EnumHalf.TOP) {
             meta |= 4;
         }

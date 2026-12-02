@@ -447,8 +447,8 @@ public class GuiScreenBook extends GuiScreen {
                 boolean flag = mouseX >= this.xPosition && mouseY >= this.yPosition && mouseX < this.xPosition + this.width && mouseY < this.yPosition + this.height;
                 GlStateManager.clearColor(1.0F, 1.0F, 1.0F, 1.0F);
                 mc.getTextureManager().bindTexture(GuiScreenBook.bookGuiTextures);
-                byte i = 0;
-                short j = 192;
+                int i = 0;
+                int j = 192;
                 if (flag) {
                     i += 23;
                 }

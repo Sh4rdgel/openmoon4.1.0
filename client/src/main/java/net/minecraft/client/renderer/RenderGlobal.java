@@ -1671,8 +1671,8 @@ public class RenderGlobal implements IResourceManagerReloadListener, IWorldAcces
                     float f9 = (float)(d1 * 4.8828125E-4);
                     worldrenderer.begin(7, DefaultVertexFormats.aqH);
 
-                    for (short cloudX = -256; cloudX < 256; cloudX += 32) {
-                        for (short cloudZ = -256; cloudZ < 256; cloudZ += 32) {
+                    for (int cloudX = -256; cloudX < 256; cloudX += 32) {
+                        for (int cloudZ = -256; cloudZ < 256; cloudZ += 32) {
                             worldrenderer.pos(cloudX, f7, cloudZ + 32)
                                 .tex(cloudX * 4.8828125E-4F + f8, (cloudZ + 32) * 4.8828125E-4F + f9)
                                 .color(f1, f2, f3, 0.8F)

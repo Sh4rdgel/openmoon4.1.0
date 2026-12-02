@@ -181,7 +181,7 @@ public class TextureUtils {
     }
 
     public static int getPowerOfTwo(int var0) {
-        byte var1 = 1;
+        int var1 = 1;
 
         while (var1 < var0) {
             var1 *= 2;
@@ -191,7 +191,7 @@ public class TextureUtils {
     }
 
     public static int ceilPowerOfTwo(int var0) {
-        byte var1 = 1;
+        int var1 = 1;
 
         int var2;
         for (var2 = 0; var1 < var0; var2++) {
@@ -202,7 +202,7 @@ public class TextureUtils {
     }
 
     public static int twoToPower(int var0) {
-        byte var1 = 1;
+        int var1 = 1;
 
         for (int var2 = 0; var2 < var0; var2++) {
             var1 *= 2;

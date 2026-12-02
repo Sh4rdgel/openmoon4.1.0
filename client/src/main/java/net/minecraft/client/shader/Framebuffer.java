@@ -237,7 +237,7 @@ public class Framebuffer {
     public void framebufferClear() {
         this.bindFramebuffer(true);
         GlStateManager.color(this.framebufferColor[0], this.framebufferColor[1], this.framebufferColor[2], this.framebufferColor[3]);
-        short clearMask = 16384;
+        int clearMask = 16384;
         if (this.useDepth) {
             GlStateManager.clearDepth(1.0);
             clearMask |= 256;
@@ -249,7 +249,7 @@ public class Framebuffer {
 
     public void Zi() {
         GlStateManager.color(this.framebufferColor[0], this.framebufferColor[1], this.framebufferColor[2], this.framebufferColor[3]);
-        short clearMask = 16384;
+        int clearMask = 16384;
         if (this.useDepth) {
             GlStateManager.clearDepth(1.0);
             clearMask |= 256;
